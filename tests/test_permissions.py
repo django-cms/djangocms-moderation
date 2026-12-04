@@ -431,3 +431,139 @@ class AddItemsToCollectionPermissionTestCase(BasePermissionTestCase):
         self.assertEqual(
             list(response.context["moderation_requests"]), [self.moderation_request]
         )
+
+
+class TreeNodePermissionTestCase(BasePermissionTestCase):
+    """
+    The outsider holds every tree node permission and authors a collection of
+    their own, just like any other author. That must not give them a say over
+    the requests of somebody else's collection.
+    """
+
+    outsider_permissions = (
+        "view_moderationrequesttreenode",
+        "change_moderationrequesttreenode",
+        "delete_moderationrequesttreenode",
+    )
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.author.user_permissions.add(
+            *Permission.objects.filter(codename__in=cls.outsider_permissions)
+        )
+        cls.own_collection = ModerationCollection.objects.create(
+            author=cls.outsider, name="Outsider's collection", workflow=cls.workflow
+        )
+        cls.own_moderation_request = ModerationRequest.objects.create(
+            version=PageVersionFactory(created_by=cls.outsider),
+            collection=cls.own_collection,
+            author=cls.outsider,
+            language="en",
+        )
+        cls.own_node = ModerationRequestTreeNode.add_root(
+            moderation_request=cls.own_moderation_request
+        )
+
+    def _delete_selected_url(self, collection, *nodes):
+        return "{}?ids={}&collection_id={}".format(
+            reverse("admin:djangocms_moderation_moderationrequesttreenode_delete"),
+            ",".join(str(node.pk) for node in nodes),
+            collection.pk,
+        )
+
+    def test_cannot_remove_requests_of_somebody_elses_collection(self):
+        self.client.force_login(self.outsider)
+
+        response = self.client.post(
+            self._delete_selected_url(self.collection, self.node)
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue(
+            ModerationRequest.objects.filter(pk=self.moderation_request.pk).exists()
+        )
+
+    def test_cannot_remove_foreign_requests_through_own_collection(self):
+        self.client.force_login(self.outsider)
+        url = self._delete_selected_url(self.own_collection, self.node)
+
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertQuerySetEqual(response.context["queryset"], [])
+
+        response = self.client.post(url)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+            ModerationRequest.objects.filter(pk=self.moderation_request.pk).exists()
+        )
+        self.assertTrue(
+            ModerationRequestTreeNode.objects.filter(pk=self.node.pk).exists()
+        )
+
+    def test_only_own_requests_are_removed_from_a_mixed_selection(self):
+        self.client.force_login(self.outsider)
+
+        response = self.client.post(
+            self._delete_selected_url(self.own_collection, self.own_node, self.node)
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(
+            ModerationRequest.objects.filter(pk=self.own_moderation_request.pk).exists()
+        )
+        self.assertTrue(
+            ModerationRequest.objects.filter(pk=self.moderation_request.pk).exists()
+        )
+
+    def test_author_can_still_remove_own_requests(self):
+        self.client.force_login(self.author)
+
+        response = self.client.post(
+            self._delete_selected_url(self.collection, self.node)
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(
+            ModerationRequest.objects.filter(pk=self.moderation_request.pk).exists()
+        )
+
+    def test_remove_selected_requires_existing_collection(self):
+        self.client.force_login(self.outsider)
+        url = reverse("admin:djangocms_moderation_moderationrequesttreenode_delete")
+
+        for query in ("", "?collection_id=", "?collection_id=x", "?collection_id=0"):
+            with self.subTest(query=query):
+                response = self.client.post(f"{url}{query}&ids={self.node.pk}")
+
+                self.assertEqual(response.status_code, 404)
+
+    def test_single_tree_node_views_are_disabled(self):
+        """Not even the author gets to change, delete or inspect a node."""
+        info = "djangocms_moderation", "moderationrequesttreenode"
+        urls = [
+            reverse("admin:{}_{}_change".format(*info), args=(self.node.pk,)),
+            reverse("admin:{}_{}_delete".format(*info), args=(self.node.pk,)),
+            reverse("admin:{}_{}_history".format(*info), args=(self.node.pk,)),
+        ]
+
+        for user in (self.outsider, self.author):
+            self.client.force_login(user)
+            for url in urls:
+                with self.subTest(user=user.username, url=url):
+                    self.assertEqual(self.client.get(url).status_code, 403)
+                    self.assertEqual(
+                        self.client.post(
+                            url,
+                            {
+                                "post": "yes",
+                                "moderation_request": self.own_moderation_request.pk,
+                            },
+                        ).status_code,
+                        403,
+                    )
+
+        self.node.refresh_from_db()
+        self.assertEqual(self.node.moderation_request, self.moderation_request)

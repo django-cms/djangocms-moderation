@@ -177,6 +177,19 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
             ),
         ] + super().get_urls()
 
+    def _object_view_denied(self, request, *args, **kwargs):
+        """
+        Tree nodes are only ever listed. Changing one would allow moving a
+        moderation request into another collection, deleting one would hide
+        the request from its collection; neither checks who the collection
+        belongs to. Requests are removed through ``delete_selected_view``.
+        """
+        raise PermissionDenied
+
+    change_view = _object_view_denied
+    delete_view = _object_view_denied
+    history_view = _object_view_denied
+
     def get_list_display(self, request):
         additional_fields = self._get_configured_fields(request)
         list_display = [
@@ -449,18 +462,23 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
         if not self.has_delete_permission(request):
             raise PermissionDenied
 
-        # TODO: What if this is None
-        collection_id = request.GET.get('collection_id')
-        # TODO: 404?
-        collection = ModerationCollection.objects.get(pk=collection_id)
+        try:
+            collection = ModerationCollection.objects.get(pk=int(request.GET.get('collection_id')))
+        except (TypeError, ValueError, ModerationCollection.DoesNotExist):
+            raise Http404
+        collection_id = collection.pk
         if collection.author != request.user:
             raise PermissionDenied
 
         moderation_requests_affected = []
 
         # For each moderation request id, if one has a tree structure attached go through each one and remove that!
-        # Get all of the nodes selected to delete
-        queryset = ModerationRequestTreeNode.objects.filter(pk__in=request.GET.get('ids', '').split(','))
+        # Get all of the nodes selected to delete. Being the author of the collection named in the query string
+        # says nothing about the nodes, so only those of that very collection are considered.
+        queryset = ModerationRequestTreeNode.objects.filter(
+            pk__in=[pk for pk in request.GET.get('ids', '').split(',') if pk.isdigit()],
+            moderation_request__collection=collection,
+        )
 
         def _traverse_moderation_nodes(node_item):
             moderation_requests_affected.append(node_item.moderation_request.pk)
@@ -473,7 +491,7 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
         for node in queryset.all():
             _traverse_moderation_nodes(node)
 
-        queryset = ModerationRequest.objects.filter(pk__in=moderation_requests_affected)
+        queryset = ModerationRequest.objects.filter(pk__in=moderation_requests_affected, collection=collection)
         redirect_url = reverse('admin:djangocms_moderation_moderationrequesttreenode_changelist')
         redirect_url = f"{redirect_url}?moderation_request__collection__id={collection_id}"
 
@@ -485,11 +503,6 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
             )
             return render(request, 'admin/djangocms_moderation/moderationrequest/delete_confirmation.html', context)
         else:
-            try:
-                collection = ModerationCollection.objects.get(id=int(collection_id))
-            except (ValueError, ModerationCollection.DoesNotExist):
-                raise Http404
-
             num_deleted_requests = queryset.count()
             if num_deleted_requests:
                 notify_collection_author(

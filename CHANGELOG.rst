@@ -17,6 +17,10 @@ unreleased
 * fix: Adding content to a moderation collection requires change permission
   for that content. The contents of other users' collections are no longer
   listed when adding items.
+* fix: "Remove selected" only removes moderation requests of the collection
+  it is called for; a collection author can no longer remove the requests of
+  other users' collections. The change, delete and history views of single
+  moderation request tree nodes are disabled.
 
 
 2.5.1 (2026-10-10)
