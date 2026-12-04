@@ -454,8 +454,12 @@ class ModerationCollection(models.Model):
                 version.versionable.grouping_values(parent),
                 state=child_state,
             ):
-                # Don't add the version if it's already part of the collection or locked by another user
-                if version_is_unlocked_for_moderation(child_version, version.created_by):
+                # Don't add the version if it's already part of the collection or locked by another user.
+                # Being in a collection blocks everybody else from working on the content, so the
+                # collection's author must also be allowed to change it.
+                if version_is_unlocked_for_moderation(
+                    child_version, version.created_by
+                ) and child_version.has_change_permission(self.author):
                     _, _added_items = self.add_version(
                         child_version, parent=parent_node, include_children=True
                     )
