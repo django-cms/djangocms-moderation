@@ -376,8 +376,10 @@ class AddItemsToCollectionPermissionTestCase(BasePermissionTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("versions", response.context["form"].errors)
         self.assertFalse(collection.moderation_requests.exists())
-        # The draft is still free to be worked on
-        version.check_modify(self.author)
+        # The draft is still free to be worked on by those allowed to change
+        # it (the author is a staff user without page permissions, which newer
+        # djangocms-versioning releases check here, too)
+        version.check_modify(self.get_superuser())
 
     def test_can_add_content_with_change_permission(self):
         version = self._unlocked_draft(self.author)
