@@ -6,6 +6,7 @@ from django.urls import reverse
 from cms.test_utils.testcases import CMSTestCase
 
 from djangocms_versioning.constants import PUBLISHED
+from djangocms_versioning.models import Version
 from djangocms_versioning.test_utils.factories import PageVersionFactory
 
 from djangocms_moderation import constants
@@ -17,6 +18,12 @@ from djangocms_moderation.models import (
     RequestComment,
     Role,
     Workflow,
+)
+
+from .utils.factories import (
+    PlaceholderFactory,
+    PollPluginFactory,
+    PollVersionFactory,
 )
 
 
@@ -536,9 +543,9 @@ class TreeNodePermissionTestCase(BasePermissionTestCase):
         self.client.force_login(self.outsider)
         url = reverse("admin:djangocms_moderation_moderationrequesttreenode_delete")
 
-        for query in ("", "?collection_id=", "?collection_id=x", "?collection_id=0"):
+        for query in ("", "&collection_id=", "&collection_id=x", "&collection_id=0"):
             with self.subTest(query=query):
-                response = self.client.post(f"{url}{query}&ids={self.node.pk}")
+                response = self.client.post(f"{url}?ids={self.node.pk}{query}")
 
                 self.assertEqual(response.status_code, 404)
 
@@ -569,3 +576,129 @@ class TreeNodePermissionTestCase(BasePermissionTestCase):
 
         self.node.refresh_from_db()
         self.assertEqual(self.node.moderation_request, self.moderation_request)
+
+
+class RequestListPermissionTestCase(BasePermissionTestCase):
+    outsider_permissions = (
+        "view_moderationrequesttreenode",
+        "change_moderationrequesttreenode",
+        "delete_moderationrequesttreenode",
+    )
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        permissions = Permission.objects.filter(codename__in=cls.outsider_permissions)
+        cls.author.user_permissions.add(*permissions)
+        cls.reviewer.user_permissions.add(*permissions)
+
+    def setUp(self):
+        self.url = "{}?moderation_request__collection__id={}".format(
+            reverse("admin:djangocms_moderation_moderationrequesttreenode_changelist"),
+            self.collection.pk,
+        )
+
+    def test_outsider_cannot_list_requests_of_a_collection(self):
+        self.client.force_login(self.outsider)
+
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+        # ... nor run a bulk action on them
+        response = self.client.post(
+            self.url, {"action": "remove_selected", "_selected_action": [self.node.pk]}
+        )
+        self.assertEqual(response.status_code, 403)
+
+    def test_participants_and_superusers_can_list_requests(self):
+        for user in (self.author, self.reviewer, self.get_superuser()):
+            self.client.force_login(user)
+            with self.subTest(user=user.username):
+                response = self.client.get(self.url)
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    [node.pk for node in response.context["cl"].result_list],
+                    [self.node.pk],
+                )
+
+    def test_malformed_ids_are_ignored(self):
+        """Not everything ``str.isdigit`` accepts is a number to ``int``."""
+        ids = f"²,x,,{self.node.pk}"
+        self.client.force_login(self.author)
+
+        for name in (
+            "moderationrequest_approve",
+            "moderationrequest_rework",
+            "moderationrequesttreenode_delete",
+        ):
+            with self.subTest(view=name):
+                response = self.client.get(
+                    "{}?ids={}&collection_id={}".format(
+                        reverse(f"admin:djangocms_moderation_{name}"),
+                        ids,
+                        self.collection.pk,
+                    )
+                )
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    list(response.context["queryset"]), [self.moderation_request]
+                )
+
+
+class NestedContentPermissionTestCase(BasePermissionTestCase):
+    """
+    Adding a page to a collection takes the moderated content nested in it
+    along. That must not be a way around the change permission.
+    """
+
+    def setUp(self):
+        self.editor = create_staff_user("editor")
+        self.own_collection = ModerationCollection.objects.create(
+            author=self.editor, name="Editor's collection", workflow=self.workflow
+        )
+        self.page_version = PageVersionFactory(created_by=self.editor)
+        self.poll_version = PollVersionFactory(
+            created_by=self.author,
+            content__language=self.page_version.content.language,
+        )
+        PollPluginFactory(
+            placeholder=PlaceholderFactory(source=self.page_version.content),
+            poll=self.poll_version.content.poll,
+        )
+        # Whether or not DJANGOCMS_VERSIONING_LOCK_VERSIONS is set, the
+        # version lock must not be the only thing protecting a draft.
+        Version.objects.filter(
+            pk__in=[self.page_version.pk, self.poll_version.pk]
+        ).update(locked_by=None)
+
+    def _add_page(self):
+        return self.own_collection.add_version(
+            self.page_version, include_children=True
+        )
+
+    def _versions_in_collection(self):
+        return set(
+            self.own_collection.moderation_requests.values_list("version", flat=True)
+        )
+
+    def test_nested_content_is_left_out_without_change_permission(self):
+        _, added_items = self._add_page()
+
+        self.assertEqual(added_items, 1)
+        self.assertEqual(self._versions_in_collection(), {self.page_version.pk})
+
+    def test_nested_content_is_added_with_change_permission(self):
+        self.editor.user_permissions.add(
+            Permission.objects.get(
+                content_type__app_label="moderatedpolls",
+                codename="change_pollcontent",
+            )
+        )
+
+        _, added_items = self._add_page()
+
+        self.assertEqual(added_items, 2)
+        self.assertEqual(
+            self._versions_in_collection(),
+            {self.page_version.pk, self.poll_version.pk},
+        )

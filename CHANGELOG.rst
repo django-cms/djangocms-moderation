@@ -21,6 +21,10 @@ unreleased
   it is called for; a collection author can no longer remove the requests of
   other users' collections. The change, delete and history views of single
   moderation request tree nodes are disabled.
+* fix: The list of a collection's moderation requests is only shown to
+  participants of the moderation and to superusers.
+* fix: Nested content is only added to a moderation collection along with its
+  page if the collection's author has change permission for it.
 
 
 2.5.1 (2026-10-10)

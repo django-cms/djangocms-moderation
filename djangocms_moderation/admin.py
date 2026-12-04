@@ -110,6 +110,21 @@ class ModerationRequestActionInline(admin.TabularInline):
         return self.fields
 
 
+def _parse_ids(value):
+    """
+    The ids of a comma separated list as integers. Anything that is not an
+    id is dropped: ``str.isdigit`` is no test for that, since it accepts
+    characters like "²" which ``int`` refuses.
+    """
+    ids = []
+    for pk in (value or "").split(","):
+        try:
+            ids.append(int(pk))
+        except ValueError:
+            pass
+    return ids
+
+
 @admin.register(ModerationRequestTreeNode)
 class ModerationRequestTreeAdmin(admin.ModelAdmin):
     """
@@ -440,6 +455,13 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
         except (ValueError, ModerationCollection.DoesNotExist):
             pass
         else:
+            # What a collection contains is only for those taking part in its
+            # moderation (its author and its reviewers) to see
+            if not (
+                request.user.is_superuser
+                or collection.user_can_view_comments(request.user)
+            ):
+                raise PermissionDenied
             extra_context = dict(collection=collection)
             if collection.is_cancellable(request.user):
                 cancel_collection_url = reverse(
@@ -476,7 +498,7 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
         # Get all of the nodes selected to delete. Being the author of the collection named in the query string
         # says nothing about the nodes, so only those of that very collection are considered.
         queryset = ModerationRequestTreeNode.objects.filter(
-            pk__in=[pk for pk in request.GET.get('ids', '').split(',') if pk.isdigit()],
+            pk__in=_parse_ids(request.GET.get('ids')),
             moderation_request__collection=collection,
         )
 
@@ -591,7 +613,7 @@ class ModerationRequestAdmin(admin.ModelAdmin):
 
     def _get_selected_tree_nodes(self, request, collection=None):
         treenodes = ModerationRequestTreeNode.objects.filter(
-            pk__in=request.GET.get('ids', '').split(',')
+            pk__in=_parse_ids(request.GET.get('ids'))
         ).select_related('moderation_request')
         collection_id = (
             collection.pk if collection is not None else request.GET.get('collection_id')
