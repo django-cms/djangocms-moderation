@@ -121,6 +121,7 @@ def _parse_ids(value):
         try:
             ids.append(int(pk))
         except ValueError:
+            # Intentionally ignore non-integer tokens and keep only valid IDs.
             pass
     return ids
 
