@@ -494,7 +494,7 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
             if num_deleted_requests:
                 notify_collection_author(
                     collection=collection,
-                    moderation_requests=[mr for mr in queryset],
+                    moderation_requests=[*queryset],
                     action=constants.ACTION_CANCELLED,
                     by_user=request.user,
                 )
