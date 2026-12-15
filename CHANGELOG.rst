@@ -9,6 +9,22 @@ unreleased
   submissions and comments when ``DJANGOCMS_VERSIONING_ALLOW_DELETING_VERSIONS``
   is enabled and the user has the corresponding delete permissions (#423).
   Fix rendering form submissions on the deletion confirmation page.
+* fix: Only participants of a moderation (the collection author and its
+  reviewers) can add comments, and only under their own name. Comments can
+  only be changed by their author.
+* fix: The approve and rework confirmation pages are only shown to participants
+  of the moderation.
+* fix: Adding content to a moderation collection requires change permission
+  for that content. The contents of other users' collections are no longer
+  listed when adding items.
+* fix: "Remove selected" only removes moderation requests of the collection
+  it is called for; a collection author can no longer remove the requests of
+  other users' collections. The change, delete and history views of single
+  moderation request tree nodes are disabled.
+* fix: The list of a collection's moderation requests is only shown to
+  participants of the moderation and to superusers.
+* fix: Nested content is only added to a moderation collection along with its
+  page if the collection's author has change permission for it.
 
 
 2.5.1 (2026-10-10)
