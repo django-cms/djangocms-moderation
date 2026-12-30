@@ -31,7 +31,7 @@ unreleased
   cancellation, so that content changed in between could be published without
   a full review. Cancelling a collection now also discards the approvals
   given so far, and versions cannot be published or unpublished through a
-  cancelled collection.
+  cancelled collection (reported by Vasilii Rozhnikov).
 
 
 2.5.1 (2026-10-10)
