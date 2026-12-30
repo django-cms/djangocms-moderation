@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 17:48+0000\n"
+"POT-Creation-Date: 2026-12-30 22:02+0100\n"
 "PO-Revision-Date: 2026-06-29 00:00+0000\n"
 "Last-Translator: Fabian Braun <fsbraun@gmx.de>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/divio/teams/58664/"
@@ -22,12 +22,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: admin.py:68 models.py:735
+#: admin.py:68 models.py:853
 #: templates/djangocms_moderation/comment_list.html:10
 msgid "Action"
 msgstr "操作"
 
-#: admin.py:69 models.py:736
+#: admin.py:69 models.py:854
 msgid "Actions"
 msgstr "操作"
 
@@ -51,23 +51,23 @@ msgstr "由 {user}"
 msgid "Form Submission"
 msgstr "表單提交"
 
-#: admin.py:186 admin.py:1217
+#: admin.py:225 admin.py:1347
 msgid "actions"
 msgstr "操作"
 
-#: admin.py:220
+#: admin.py:259
 msgid "ID"
 msgstr "ID"
 
-#: admin.py:233
+#: admin.py:286
 msgid "Content type"
 msgstr "內容類型"
 
-#: admin.py:241
+#: admin.py:294
 msgid "Title"
 msgstr "標題"
 
-#: admin.py:247
+#: admin.py:300
 #: templates/admin/djangocms_moderation/moderationrequest/approve_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/delete_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/publish_confirmation.html:22
@@ -78,89 +78,89 @@ msgstr "標題"
 msgid "Author"
 msgstr "作者"
 
-#: admin.py:253
+#: admin.py:306
 msgid "Preview"
 msgstr "預覽"
 
-#: admin.py:273
+#: admin.py:326
 msgid "Reviewer"
 msgstr "審核員"
 
-#: admin.py:294
+#: admin.py:347
 msgid "Ready for unpublishing"
 msgstr "準備取消發佈"
 
-#: admin.py:296
+#: admin.py:349
 msgid "Ready for publishing"
 msgstr "準備發佈"
 
-#: admin.py:298
+#: admin.py:351
 msgid "Pending author rework"
 msgstr "等待作者修改"
 
-#: admin.py:302
+#: admin.py:355
 #, python-format
 msgid "Pending %(role)s approval"
 msgstr "等待%(role)s核准"
 
-#: admin.py:311
+#: admin.py:364
 #, python-format
 msgid "%(action)s by %(name)s"
 msgstr "由%(name)s%(action)s"
 
-#: admin.py:313
+#: admin.py:366
 msgid "Ready for submission"
 msgstr "準備提交"
 
-#: admin.py:482
+#: admin.py:542
 #, python-format
 msgid "%(count)d request successfully deleted"
 msgid_plural "%(count)d requests successfully deleted"
 msgstr[0] "已成功刪除 %(count)d 個請求"
 
-#: admin.py:645
+#: admin.py:718
 #, python-format
 msgid "%(count)d request successfully resubmitted for review"
 msgid_plural "%(count)d requests successfully resubmitted for review"
 msgstr[0] "已成功將 %(count)d 個請求重新提交審核"
 
-#: admin.py:705
+#: admin.py:778
 #, python-format
 msgid "%(count)d request successfully unpublished"
 msgid_plural "%(count)d requests successfully unpublished"
 msgstr[0] "已成功取消發佈 %(count)d 個請求"
 
-#: admin.py:710
+#: admin.py:783
 #, python-format
 msgid "%(count)d request could not be unpublished: %(reasons)s"
 msgid_plural "%(count)d requests could not be unpublished: %(reasons)s"
 msgstr[0] "有 %(count)d 個請求無法取消發佈：%(reasons)s"
 
-#: admin.py:716
+#: admin.py:789
 #, python-format
 msgid "%(count)d request successfully published"
 msgid_plural "%(count)d requests successfully published"
 msgstr[0] "已成功發佈 %(count)d 個請求"
 
-#: admin.py:721
+#: admin.py:794
 #, python-format
 msgid "%(count)d request could not be published: %(reasons)s"
 msgid_plural "%(count)d requests could not be published: %(reasons)s"
 msgstr[0] "有 %(count)d 個請求無法發佈：%(reasons)s"
 
-#: admin.py:796
+#: admin.py:865
 #, python-format
 msgid "%(count)d request successfully submitted for rework"
 msgid_plural "%(count)d requests successfully submitted for rework"
 msgstr[0] "已成功將 %(count)d 個請求退回修改"
 
-#: admin.py:903
+#: admin.py:968
 #, python-format
 msgid "%(count)d request successfully approved"
 msgid_plural "%(count)d requests successfully approved"
 msgstr[0] "已成功核准 %(count)d 個請求"
 
-#: admin.py:914
+#: admin.py:979
 #, python-format
 msgid ""
 "%(count)d request was not approved because you do not have permission to "
@@ -170,13 +170,13 @@ msgid_plural ""
 "approve them"
 msgstr[0] "由於您沒有核准權限，%(count)d 個請求未被核准"
 
-#: admin.py:927
+#: admin.py:992
 #, python-format
 msgid "%(count)d request was already approved"
 msgid_plural "%(count)d requests were already approved"
 msgstr[0] "%(count)d 個請求先前已核准"
 
-#: admin.py:938
+#: admin.py:1003
 #, python-format
 msgid ""
 "%(count)d request was already approved by you or your team and is awaiting "
@@ -186,7 +186,7 @@ msgid_plural ""
 "awaiting other reviewers"
 msgstr[0] "%(count)d 個請求已由您或您的團隊核准，正在等待其他審核員"
 
-#: admin.py:951
+#: admin.py:1016
 #, python-format
 msgid ""
 "%(count)d request could not be approved because it has been rejected and "
@@ -196,44 +196,44 @@ msgid_plural ""
 "must be resubmitted by their authors"
 msgstr[0] "%(count)d 個請求無法核准，因為它已被拒絕，必須由其作者重新提交"
 
-#: admin.py:1024
+#: admin.py:1115
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:10
 msgid "Collection comments"
 msgstr "集合評論"
 
-#: admin.py:1075
+#: admin.py:1171
 msgid "User"
 msgstr "用戶"
 
-#: admin.py:1114
+#: admin.py:1236
 msgid "Request comments"
 msgstr "請求評論"
 
-#: admin.py:1210
+#: admin.py:1340
 msgid "reviewers"
 msgstr "審核員"
 
-#: admin.py:1233
+#: admin.py:1363
 msgid "Modify collection"
 msgstr "修改集合"
 
-#: admin.py:1382 models.py:501
+#: admin.py:1515 models.py:598
 msgid "Request"
 msgstr "請求"
 
-#: admin.py:1388
+#: admin.py:1521
 msgid "By User"
 msgstr "由用戶"
 
-#: admin.py:1394
+#: admin.py:1527
 msgid "Form Data"
 msgstr "表單資料"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Question"
 msgstr "問題"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Answer"
 msgstr "答案"
 
@@ -289,11 +289,13 @@ msgstr "版本不處於已發佈狀態"
 msgid "django CMS Moderation"
 msgstr "django CMS 審核"
 
-#: cms_toolbars.py:80 monkeypatch.py:46
+#: cms_toolbars.py:80
+#: templates/djangocms_moderation/icons/submit_for_moderation.html:3
 msgid "Submit for moderation"
 msgstr "提交審核"
 
-#: cms_toolbars.py:83 monkeypatch.py:49
+#: cms_toolbars.py:83
+#: templates/djangocms_moderation/icons/submit_for_unpublishing.html:3
 msgid "Submit for unpublishing"
 msgstr "提交取消發佈"
 
@@ -382,25 +384,27 @@ msgstr "審核中"
 msgid "Archived"
 msgstr "已歸檔"
 
-#: emails.py:16
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:8
+#: emails.py:32
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:8
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:7
 msgid "Approved moderation requests"
 msgstr "已核准的審核請求"
 
-#: emails.py:17
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:11
+#: emails.py:33
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:11
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:9
 msgid "Rejected moderation requests"
 msgstr "已拒絕的審核請求"
 
-#: emails.py:18
+#: emails.py:34
 msgid "Request for moderation deleted"
 msgstr "審核請求已刪除"
 
-#: emails.py:86
+#: emails.py:137
 msgid "Review requested"
 msgstr "已請求審核"
 
-#: filters.py:18 forms.py:74 models.py:241
+#: filters.py:18 forms.py:84 models.py:248
 msgid "moderator"
 msgstr "審核負責人"
 
@@ -412,44 +416,57 @@ msgstr "審核員"
 msgid "All"
 msgstr "全部"
 
-#: forms.py:77
+#: forms.py:45
+msgid "A workflow must contain at least one step."
+msgstr "工作流程必須至少包含一個步驟。"
+
+#: forms.py:87
 msgid "comment"
 msgstr "評論"
 
-#: forms.py:110 forms.py:244
+#: forms.py:120 forms.py:264
 #, python-brace-format
 msgid "Any {role}"
 msgstr "任何 {role}"
 
-#: forms.py:170
+#: forms.py:180
 #, python-format
 msgid ""
 "Select one of your own collections that is still collecting items and is set "
 "to %(action)s."
 msgstr "請選擇一個仍在收集項目且操作設定為「%(action)s」的您自己的集合。"
 
-#: forms.py:218
+#: forms.py:232
 msgid ""
-"Your item is either locked, not enabled for moderation,or is part of another "
-"active moderation request"
+"Your item is either locked, not enabled for moderation, is part of another "
+"active moderation request, or you do not have permission to change it"
 msgid_plural ""
-"Your items are either locked, not enabled for moderation,or are part of "
-"another active moderation request"
-msgstr[0] "您的項目已被鎖定、未啟用審核，或屬於另一個進行中的審核請求"
+"Your items are either locked, not enabled for moderation, are part of "
+"another active moderation request, or you do not have permission to change "
+"them"
+msgstr[0] ""
+"您的項目已被鎖定、未啟用審核、屬於另一個進行中的審核請求，或者您沒有變更它的"
+"權限"
 
-#: forms.py:230
+#: forms.py:246
 msgid "Select review group"
 msgstr "選擇審核群組"
 
-#: forms.py:251
+#: forms.py:272 models.py:334
+msgid ""
+"The workflow must contain at least one step before this collection can be "
+"submitted for review."
+msgstr "工作流程必須至少包含一個步驟，此集合才能提交審核。"
+
+#: forms.py:275
 msgid "This collection can't be submitted for a review"
 msgstr "此集合無法提交審核"
 
-#: forms.py:268
+#: forms.py:292
 msgid "This collection can't be cancelled"
 msgstr "此集合無法取消"
 
-#: forms.py:311
+#: forms.py:335
 msgid "You can only change your own comments"
 msgstr "您只能修改自己的評論"
 
@@ -505,7 +522,7 @@ msgstr "用戶"
 msgid "group"
 msgstr "組群"
 
-#: models.py:106 models.py:825
+#: models.py:106 models.py:943
 msgid "confirmation page"
 msgstr "確認頁面"
 
@@ -561,89 +578,102 @@ msgstr "工作流程"
 msgid "Workflows"
 msgstr "工作流程"
 
-#: models.py:189
+#: models.py:196
 msgid "Can't have two default workflows, only one is allowed."
 msgstr "不能有兩個預設工作流程，只允許一個。"
 
-#: models.py:199
+#: models.py:206
 msgid "role"
 msgstr "角色"
 
-#: models.py:201
+#: models.py:208
 msgid "is mandatory"
 msgstr "為必填"
 
-#: models.py:204 models.py:245
+#: models.py:211 models.py:252
 msgid "workflow"
 msgstr "工作流程"
 
-#: models.py:213
+#: models.py:220
 msgid "Step"
 msgstr "步驟"
 
-#: models.py:214
+#: models.py:221
 msgid "Steps"
 msgstr "步驟"
 
-#: models.py:238
+#: models.py:245
 msgid "collection name"
 msgstr "集合名稱"
 
-#: models.py:255
+#: models.py:262
 msgid "action"
 msgstr "操作"
 
-#: models.py:261
+#: models.py:268
 msgid ""
 "Whether approving this collection publishes its content or unpublishes it. "
 "The review workflow is the same for both."
 msgstr "核准此集合時是發佈其內容還是取消發佈。兩者的審核工作流程相同。"
 
-#: models.py:271
+#: models.py:278
 msgid "collection"
 msgstr "集合"
 
-#: models.py:273
+#: models.py:279
+#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
+#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
+#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
+msgid "Collections"
+msgstr "集合"
+
+#: models.py:281
 msgid "Can change collection author"
 msgstr "可變更集合作者"
 
-#: models.py:274
+#: models.py:282
 msgid "Can cancel collection"
 msgstr "可取消集合"
 
-#: models.py:375
+#: models.py:388
 msgid "Cancelled collection"
 msgstr "已取消集合"
 
-#: models.py:458 models.py:720
+#: models.py:475 models.py:838
 msgid "moderation_request"
 msgstr "審核請求"
 
-#: models.py:476
+#: models.py:480
+msgid "parent"
+msgstr "父層"
+
+#: models.py:573
 msgid "version"
 msgstr "版本"
 
-#: models.py:479
+#: models.py:576
 msgid "language"
 msgstr "語言"
 
-#: models.py:482
+#: models.py:579
 msgid "is active"
 msgstr "使用中"
 
-#: models.py:484
+#: models.py:581
 msgid "date sent"
 msgstr "傳送日期"
 
-#: models.py:486
+#: models.py:583
 msgid "compliance number"
 msgstr "合規編號"
 
-#: models.py:495 models.py:780
+#: models.py:592 models.py:898
 msgid "author"
 msgstr "作者"
 
-#: models.py:502
+#: models.py:599
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_list.html:10
@@ -651,47 +681,47 @@ msgstr "作者"
 msgid "Requests"
 msgstr "請求"
 
-#: models.py:683
+#: models.py:801
 msgid "status"
 msgstr "狀態"
 
-#: models.py:688 models.py:817
+#: models.py:806 models.py:935
 msgid "by user"
 msgstr "由用戶"
 
-#: models.py:694
+#: models.py:812
 msgid "to user"
 msgstr "給用戶"
 
-#: models.py:702
+#: models.py:820
 msgid "to role"
 msgstr "給角色"
 
-#: models.py:712
+#: models.py:830
 msgid "step approved"
 msgstr "步驟已核准"
 
-#: models.py:717 models.py:778
+#: models.py:835 models.py:896
 msgid "message"
 msgstr "訊息"
 
-#: models.py:725
+#: models.py:843
 msgid "date taken"
 msgstr "操作日期"
 
-#: models.py:805
+#: models.py:923
 msgid "moderation request"
 msgstr "審核請求"
 
-#: models.py:811
+#: models.py:929
 msgid "for step"
 msgstr "用於步驟"
 
-#: models.py:834
+#: models.py:952
 msgid "Confirmation Form Submission"
 msgstr "確認表單提交"
 
-#: models.py:835
+#: models.py:953
 msgid "Confirmation Form Submissions"
 msgstr "確認表單提交"
 
@@ -727,14 +757,6 @@ msgstr "內容無法直接取消發佈。請使用審核流程。"
 #: templates/djangocms_moderation/moderation_request_change_list.html:42
 msgid "Home"
 msgstr "首頁"
-
-#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
-#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
-#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
-msgid "Collections"
-msgstr "集合"
 
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:11
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:11
@@ -876,10 +898,14 @@ msgid "View Comments"
 msgstr "檢視評論"
 
 #: templates/djangocms_moderation/comment_list.html:8
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:20
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:23
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:15
+#: templates/djangocms_moderation/emails/moderation-request/request.html:20
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:13
 msgid "Comment"
 msgstr "評論"
 
@@ -900,6 +926,7 @@ msgstr "下一個"
 msgid "Edit Collection Settings"
 msgstr "編輯集合設定"
 
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:2
 #: templates/djangocms_moderation/emails/moderation-request/approved.txt:2
 #, python-format
 msgid ""
@@ -911,21 +938,30 @@ msgstr ""
 "您好 %(collection_author)s，%(by_user)s 已核准集合 %(collection_name)s 中的部"
 "分審核請求。\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:28
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:25
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:28
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:19
+#: templates/djangocms_moderation/emails/moderation-request/request.html:25
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:17
 #: templates/djangocms_moderation/moderation_request_change_list.html:18
 msgid "Job ID"
 msgstr "作業 ID"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:32
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:29
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:32
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
+#: templates/djangocms_moderation/emails/moderation-request/request.html:29
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:21
 msgid "Admin Url"
 msgstr "管理後台網址"
 
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:2
 #: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:2
 #, python-format
 msgid ""
@@ -938,10 +974,12 @@ msgstr ""
 "您好 %(collection_author)s，集合 %(collection_name)s 中的以下審核請求已被取"
 "消\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:7
 msgid "Cancelled moderation requests"
 msgstr "已取消的審核請求"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:2
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:2
 #, python-format
 msgid ""
@@ -953,12 +991,14 @@ msgstr ""
 "您好 %(collection_author)s，%(by_user)s 已拒絕集合 %(collection_name)s 中的部"
 "分審核請求。\n"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:7
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:7
 msgid ""
 "You can resubmit the necessary changes for another review, or remove the "
 "moderation requests from the collection."
 msgstr "您可以重新提交所需的變更以供再次審核，或從集合中移除這些審核請求。"
 
+#: templates/djangocms_moderation/emails/moderation-request/request.html:2
 #: templates/djangocms_moderation/emails/moderation-request/request.txt:2
 #, python-format
 msgid ""
@@ -969,7 +1009,8 @@ msgstr ""
 "\n"
 "您好，%(by_user)s 已請求您核准集合 %(collection_name)s 中的變更。\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/request.html:8
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:7
 msgid "Items included in this request"
 msgstr "此請求中包含的項目"
 
@@ -1014,7 +1055,7 @@ msgid "Cancel this collection"
 msgstr "取消此集合"
 
 #: templates/djangocms_moderation/moderation_request_change_list.html:35
-#: views.py:226
+#: views.py:244
 msgid "Submit collection for review"
 msgstr "提交集合以供審核"
 
@@ -1032,20 +1073,20 @@ msgstr "已完成的表單"
 msgid "View Requests"
 msgstr "檢視請求"
 
-#: views.py:82
+#: views.py:99
 #, python-format
 msgid "%(count)d item successfully added to moderation collection"
 msgid_plural "%(count)d items successfully added to moderation collection"
 msgstr[0] "已成功將 %(count)d 個項目新增至審核集合"
 
-#: views.py:214
+#: views.py:232
 msgid "Your collection has been submitted for review"
 msgstr "您的集合已提交審核"
 
-#: views.py:255
+#: views.py:273
 msgid "Your collection has been cancelled"
 msgstr "您的集合已被取消"
 
-#: views.py:264
+#: views.py:282
 msgid "Cancel collection"
 msgstr "取消集合"

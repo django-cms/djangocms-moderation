@@ -2,8 +2,8 @@
 Changelog
 =========
 
-unreleased
-==========
+2.5.2 (2026-12-30)
+==================
 
 * fix: Allow deleting versions and their related moderation requests, form
   submissions and comments when ``DJANGOCMS_VERSIONING_ALLOW_DELETING_VERSIONS``

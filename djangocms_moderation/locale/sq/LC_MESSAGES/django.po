@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 17:48+0000\n"
+"POT-Creation-Date: 2026-12-30 22:02+0100\n"
 "PO-Revision-Date: 2023-01-23 22:32+0000\n"
 "Last-Translator: Besnik Bleta <besnik@programeshqip.org>, 2023\n"
 "Language-Team: Albanian (https://app.transifex.com/divio/teams/58664/sq/)\n"
@@ -21,12 +21,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin.py:68 models.py:735
+#: admin.py:68 models.py:853
 #: templates/djangocms_moderation/comment_list.html:10
 msgid "Action"
 msgstr "Veprim"
 
-#: admin.py:69 models.py:736
+#: admin.py:69 models.py:854
 msgid "Actions"
 msgstr "Veprime"
 
@@ -50,23 +50,23 @@ msgstr "Nga {user}"
 msgid "Form Submission"
 msgstr "Parashtrim Formulari"
 
-#: admin.py:186 admin.py:1217
+#: admin.py:225 admin.py:1347
 msgid "actions"
 msgstr "veprime"
 
-#: admin.py:220
+#: admin.py:259
 msgid "ID"
 msgstr "ID"
 
-#: admin.py:233
+#: admin.py:286
 msgid "Content type"
 msgstr "Lloj lënde"
 
-#: admin.py:241
+#: admin.py:294
 msgid "Title"
 msgstr "Titull"
 
-#: admin.py:247
+#: admin.py:300
 #: templates/admin/djangocms_moderation/moderationrequest/approve_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/delete_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/publish_confirmation.html:22
@@ -77,97 +77,97 @@ msgstr "Titull"
 msgid "Author"
 msgstr "Autor"
 
-#: admin.py:253
+#: admin.py:306
 msgid "Preview"
 msgstr "Paraparje"
 
-#: admin.py:273
+#: admin.py:326
 msgid "Reviewer"
 msgstr "Shqyrtues"
 
-#: admin.py:294
+#: admin.py:347
 msgid "Ready for unpublishing"
 msgstr "Gati për heqje botimi"
 
-#: admin.py:296
+#: admin.py:349
 msgid "Ready for publishing"
 msgstr "Gati për botim"
 
-#: admin.py:298
+#: admin.py:351
 msgid "Pending author rework"
 msgstr "Ripunim nga autori pezull"
 
-#: admin.py:302
+#: admin.py:355
 #, python-format
 msgid "Pending %(role)s approval"
 msgstr "Në pritje të miratimit nga %(role)s"
 
-#: admin.py:311
+#: admin.py:364
 #, python-format
 msgid "%(action)s by %(name)s"
 msgstr "%(action)s nga %(name)s"
 
-#: admin.py:313
+#: admin.py:366
 msgid "Ready for submission"
 msgstr "Gati për parashtrim"
 
-#: admin.py:482
+#: admin.py:542
 #, python-format
 msgid "%(count)d request successfully deleted"
 msgid_plural "%(count)d requests successfully deleted"
 msgstr[0] "U fshi me sukses %(count)d kërkesë"
 msgstr[1] "U fshinë me sukses %(count)d kërkesa"
 
-#: admin.py:645
+#: admin.py:718
 #, python-format
 msgid "%(count)d request successfully resubmitted for review"
 msgid_plural "%(count)d requests successfully resubmitted for review"
 msgstr[0] "%(count)d kërkesë e riparashtruar me sukses për shqyrtim"
 msgstr[1] "%(count)d kërkesa të riparashtruara me sukses për shqyrtim"
 
-#: admin.py:705
+#: admin.py:778
 #, python-format
 msgid "%(count)d request successfully unpublished"
 msgid_plural "%(count)d requests successfully unpublished"
 msgstr[0] "U hoq botimi me sukses për %(count)d kërkesë"
 msgstr[1] "U hoq botimi me sukses për %(count)d kërkesa"
 
-#: admin.py:710
+#: admin.py:783
 #, python-format
 msgid "%(count)d request could not be unpublished: %(reasons)s"
 msgid_plural "%(count)d requests could not be unpublished: %(reasons)s"
 msgstr[0] "Nuk u hoq dot botimi për %(count)d kërkesë: %(reasons)s"
 msgstr[1] "Nuk u hoq dot botimi për %(count)d kërkesa: %(reasons)s"
 
-#: admin.py:716
+#: admin.py:789
 #, python-format
 msgid "%(count)d request successfully published"
 msgid_plural "%(count)d requests successfully published"
 msgstr[0] "U botua me sukses %(count)d kërkesë"
 msgstr[1] "U botuan me sukses %(count)d kërkesa"
 
-#: admin.py:721
+#: admin.py:794
 #, python-format
 msgid "%(count)d request could not be published: %(reasons)s"
 msgid_plural "%(count)d requests could not be published: %(reasons)s"
 msgstr[0] "Nuk u botua dot %(count)d kërkesë: %(reasons)s"
 msgstr[1] "Nuk u botuan dot %(count)d kërkesa: %(reasons)s"
 
-#: admin.py:796
+#: admin.py:865
 #, python-format
 msgid "%(count)d request successfully submitted for rework"
 msgid_plural "%(count)d requests successfully submitted for rework"
 msgstr[0] "U parashtrua me sukses %(count)d kërkesë për ripunim"
 msgstr[1] "U parashtruan me sukses %(count)d kërkesa për ripunim"
 
-#: admin.py:903
+#: admin.py:968
 #, python-format
 msgid "%(count)d request successfully approved"
 msgid_plural "%(count)d requests successfully approved"
 msgstr[0] "U miratua me sukses %(count)d kërkesë"
 msgstr[1] "U miratuan me sukses %(count)d kërkesa"
 
-#: admin.py:914
+#: admin.py:979
 #, python-format
 msgid ""
 "%(count)d request was not approved because you do not have permission to "
@@ -178,14 +178,14 @@ msgid_plural ""
 msgstr[0] "%(count)d kërkesë nuk u miratua sepse nuk keni leje ta miratoni"
 msgstr[1] "%(count)d kërkesa nuk u miratuan sepse nuk keni leje t'i miratoni"
 
-#: admin.py:927
+#: admin.py:992
 #, python-format
 msgid "%(count)d request was already approved"
 msgid_plural "%(count)d requests were already approved"
 msgstr[0] "%(count)d kërkesë ishte tashmë e miratuar"
 msgstr[1] "%(count)d kërkesa ishin tashmë të miratuara"
 
-#: admin.py:938
+#: admin.py:1003
 #, python-format
 msgid ""
 "%(count)d request was already approved by you or your team and is awaiting "
@@ -200,7 +200,7 @@ msgstr[1] ""
 "%(count)d kërkesa ishin tashmë të miratuara nga ju ose ekipi juaj dhe po "
 "presin shqyrtues të tjerë"
 
-#: admin.py:951
+#: admin.py:1016
 #, python-format
 msgid ""
 "%(count)d request could not be approved because it has been rejected and "
@@ -215,44 +215,44 @@ msgstr[1] ""
 "%(count)d kërkesa nuk mund të miratoheshin sepse janë refuzuar dhe duhet të "
 "riparashtrohen nga autorët e tyre"
 
-#: admin.py:1024
+#: admin.py:1115
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:10
 msgid "Collection comments"
 msgstr "Komente koleksioni"
 
-#: admin.py:1075
+#: admin.py:1171
 msgid "User"
 msgstr "Përdorues"
 
-#: admin.py:1114
+#: admin.py:1236
 msgid "Request comments"
 msgstr "Komente kërkese"
 
-#: admin.py:1210
+#: admin.py:1340
 msgid "reviewers"
 msgstr "shqyrtues"
 
-#: admin.py:1233
+#: admin.py:1363
 msgid "Modify collection"
 msgstr "Ndryshoni koleksion"
 
-#: admin.py:1382 models.py:501
+#: admin.py:1515 models.py:598
 msgid "Request"
 msgstr "Kërkesë"
 
-#: admin.py:1388
+#: admin.py:1521
 msgid "By User"
 msgstr "Nga Përdoruesi"
 
-#: admin.py:1394
+#: admin.py:1527
 msgid "Form Data"
 msgstr "Të dhënash Formularësh"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Question"
 msgstr "Pyetje"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Answer"
 msgstr "Përgjigje"
 
@@ -309,11 +309,13 @@ msgstr "Versioni nuk është në gjendjen e botuar"
 msgid "django CMS Moderation"
 msgstr "Moderim django CMS"
 
-#: cms_toolbars.py:80 monkeypatch.py:46
+#: cms_toolbars.py:80
+#: templates/djangocms_moderation/icons/submit_for_moderation.html:3
 msgid "Submit for moderation"
 msgstr "Parashtroje për moderim"
 
-#: cms_toolbars.py:83 monkeypatch.py:49
+#: cms_toolbars.py:83
+#: templates/djangocms_moderation/icons/submit_for_unpublishing.html:3
 msgid "Submit for unpublishing"
 msgstr "Parashtroje për heqje botimi"
 
@@ -402,25 +404,27 @@ msgstr "Në Shqyrtim"
 msgid "Archived"
 msgstr "Arkivuar"
 
-#: emails.py:16
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:8
+#: emails.py:32
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:8
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:7
 msgid "Approved moderation requests"
 msgstr "Kërkesa moderimi të miratuara"
 
-#: emails.py:17
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:11
+#: emails.py:33
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:11
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:9
 msgid "Rejected moderation requests"
 msgstr "Kërkesa moderimi të hedhura poshtë"
 
-#: emails.py:18
+#: emails.py:34
 msgid "Request for moderation deleted"
 msgstr "Kërkesa për moderim është fshirë"
 
-#: emails.py:86
+#: emails.py:137
 msgid "Review requested"
 msgstr "Është kërkuar shqyrtim"
 
-#: filters.py:18 forms.py:74 models.py:241
+#: filters.py:18 forms.py:84 models.py:248
 msgid "moderator"
 msgstr "moderator"
 
@@ -432,16 +436,20 @@ msgstr "shqyrtues"
 msgid "All"
 msgstr "Krejt"
 
-#: forms.py:77
+#: forms.py:45
+msgid "A workflow must contain at least one step."
+msgstr "Një rrjedhë pune duhet të përmbajë të paktën një hap."
+
+#: forms.py:87
 msgid "comment"
 msgstr "koment"
 
-#: forms.py:110 forms.py:244
+#: forms.py:120 forms.py:264
 #, python-brace-format
 msgid "Any {role}"
 msgstr "Çfarëdo {role}"
 
-#: forms.py:170
+#: forms.py:180
 #, python-format
 msgid ""
 "Select one of your own collections that is still collecting items and is set "
@@ -450,33 +458,42 @@ msgstr ""
 "Zgjidhni një nga koleksionet tuaja që ende po grumbullon objekte dhe që "
 "është vendosur në %(action)s."
 
-#: forms.py:218
+#: forms.py:232
 msgid ""
-"Your item is either locked, not enabled for moderation,or is part of another "
-"active moderation request"
+"Your item is either locked, not enabled for moderation, is part of another "
+"active moderation request, or you do not have permission to change it"
 msgid_plural ""
-"Your items are either locked, not enabled for moderation,or are part of "
-"another active moderation request"
+"Your items are either locked, not enabled for moderation, are part of "
+"another active moderation request, or you do not have permission to change "
+"them"
 msgstr[0] ""
 "Objekti juaj ose është i kyçur, ose s’i lejohet moderimi, ose është pjesë e "
-"një tjetër kërkese aktive moderimi"
+"një tjetër kërkese aktive moderimi, ose s’keni leje ta ndryshoni"
 msgstr[1] ""
 "Objektet tuaja ose janë të kyçur, ose s’u lejohet moderimi, ose janë pjesë e "
-"një tjetër kërkese aktive moderimi"
+"një tjetër kërkese aktive moderimi, ose s’keni leje t’i ndryshoni"
 
-#: forms.py:230
+#: forms.py:246
 msgid "Select review group"
 msgstr "Përzgjidhni grup shqyrtimesh"
 
-#: forms.py:251
+#: forms.py:272 models.py:334
+msgid ""
+"The workflow must contain at least one step before this collection can be "
+"submitted for review."
+msgstr ""
+"Rrjedha e punës duhet të përmbajë të paktën një hap, para se ky koleksion të "
+"mund të parashtrohet për shqyrtim."
+
+#: forms.py:275
 msgid "This collection can't be submitted for a review"
 msgstr "Ky koleksion s’mund të parashtrohet për shqyrtim"
 
-#: forms.py:268
+#: forms.py:292
 msgid "This collection can't be cancelled"
 msgstr "Ky koleksion s’mund të anulohet"
 
-#: forms.py:311
+#: forms.py:335
 msgid "You can only change your own comments"
 msgstr "Mund të ndryshoni vetëm komentet tuaja"
 
@@ -532,7 +549,7 @@ msgstr "përdorues"
 msgid "group"
 msgstr "grup"
 
-#: models.py:106 models.py:825
+#: models.py:106 models.py:943
 msgid "confirmation page"
 msgstr "faqe ripohimi"
 
@@ -592,39 +609,39 @@ msgstr "Rrjedhë pune"
 msgid "Workflows"
 msgstr "Rrjedha pune"
 
-#: models.py:189
+#: models.py:196
 msgid "Can't have two default workflows, only one is allowed."
 msgstr "S’mund të kihet dy rrjedha parazgjedhje pune, lejohet vetëm një."
 
-#: models.py:199
+#: models.py:206
 msgid "role"
 msgstr "rol"
 
-#: models.py:201
+#: models.py:208
 msgid "is mandatory"
 msgstr "është e detyrueshme"
 
-#: models.py:204 models.py:245
+#: models.py:211 models.py:252
 msgid "workflow"
 msgstr "rrjedhë pune"
 
-#: models.py:213
+#: models.py:220
 msgid "Step"
 msgstr "Hap"
 
-#: models.py:214
+#: models.py:221
 msgid "Steps"
 msgstr "Hapa"
 
-#: models.py:238
+#: models.py:245
 msgid "collection name"
 msgstr "emër koleksioni"
 
-#: models.py:255
+#: models.py:262
 msgid "action"
 msgstr "veprim"
 
-#: models.py:261
+#: models.py:268
 msgid ""
 "Whether approving this collection publishes its content or unpublishes it. "
 "The review workflow is the same for both."
@@ -632,51 +649,64 @@ msgstr ""
 "Nëse miratimi i këtij koleksioni boton lëndën e tij apo ia heq botimin. "
 "Rrjedha e punës e shqyrtimit është e njëjtë për të dyja."
 
-#: models.py:271
+#: models.py:278
 msgid "collection"
 msgstr "koleksion"
 
-#: models.py:273
+#: models.py:279
+#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
+#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
+#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
+msgid "Collections"
+msgstr "Koleksione"
+
+#: models.py:281
 msgid "Can change collection author"
 msgstr "Mundë të ndryshojë autor koleksioni"
 
-#: models.py:274
+#: models.py:282
 msgid "Can cancel collection"
 msgstr "Mund të anulojë koleksion"
 
-#: models.py:375
+#: models.py:388
 msgid "Cancelled collection"
 msgstr "Koleksioni  anulua"
 
-#: models.py:458 models.py:720
+#: models.py:475 models.py:838
 msgid "moderation_request"
 msgstr "kërkesë moderimi"
 
-#: models.py:476
+#: models.py:480
+msgid "parent"
+msgstr "prind"
+
+#: models.py:573
 msgid "version"
 msgstr "version"
 
-#: models.py:479
+#: models.py:576
 msgid "language"
 msgstr "gjuhë"
 
-#: models.py:482
+#: models.py:579
 msgid "is active"
 msgstr "është aktiv"
 
-#: models.py:484
+#: models.py:581
 msgid "date sent"
 msgstr "datë dërgimi"
 
-#: models.py:486
+#: models.py:583
 msgid "compliance number"
 msgstr "numër pajtueshmërie"
 
-#: models.py:495 models.py:780
+#: models.py:592 models.py:898
 msgid "author"
 msgstr "autor"
 
-#: models.py:502
+#: models.py:599
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_list.html:10
@@ -684,47 +714,47 @@ msgstr "autor"
 msgid "Requests"
 msgstr "Kërkesa"
 
-#: models.py:683
+#: models.py:801
 msgid "status"
 msgstr "gjendje"
 
-#: models.py:688 models.py:817
+#: models.py:806 models.py:935
 msgid "by user"
 msgstr "nga përdorues"
 
-#: models.py:694
+#: models.py:812
 msgid "to user"
 msgstr "për përdorues"
 
-#: models.py:702
+#: models.py:820
 msgid "to role"
 msgstr "te rol"
 
-#: models.py:712
+#: models.py:830
 msgid "step approved"
 msgstr "hapi u miratua"
 
-#: models.py:717 models.py:778
+#: models.py:835 models.py:896
 msgid "message"
 msgstr "mesazh"
 
-#: models.py:725
+#: models.py:843
 msgid "date taken"
 msgstr "data e bërjes"
 
-#: models.py:805
+#: models.py:923
 msgid "moderation request"
 msgstr "kërkesë moderimi"
 
-#: models.py:811
+#: models.py:929
 msgid "for step"
 msgstr "për hap"
 
-#: models.py:834
+#: models.py:952
 msgid "Confirmation Form Submission"
 msgstr "Parashtrim Formulari Ripohimi"
 
-#: models.py:835
+#: models.py:953
 msgid "Confirmation Form Submissions"
 msgstr "Parashtrime Formulari Ripohimi"
 
@@ -763,14 +793,6 @@ msgstr ""
 #: templates/djangocms_moderation/moderation_request_change_list.html:42
 msgid "Home"
 msgstr "Kreu"
-
-#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
-#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
-#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
-msgid "Collections"
-msgstr "Koleksione"
 
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:11
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:11
@@ -912,10 +934,14 @@ msgid "View Comments"
 msgstr "Shihni Komentet"
 
 #: templates/djangocms_moderation/comment_list.html:8
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:20
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:23
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:15
+#: templates/djangocms_moderation/emails/moderation-request/request.html:20
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:13
 msgid "Comment"
 msgstr "Koment"
 
@@ -936,6 +962,7 @@ msgstr "Pasuesi"
 msgid "Edit Collection Settings"
 msgstr "Përpunoni Rregullime Koleksioni"
 
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:2
 #: templates/djangocms_moderation/emails/moderation-request/approved.txt:2
 #, python-format
 msgid ""
@@ -947,21 +974,30 @@ msgstr ""
 "Tungjatjeta %(collection_author)s, %(by_user)s ka miratuar disa kërkesa\n"
 "moderimi te koleksioni %(collection_name)s.\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:28
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:25
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:28
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:19
+#: templates/djangocms_moderation/emails/moderation-request/request.html:25
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:17
 #: templates/djangocms_moderation/moderation_request_change_list.html:18
 msgid "Job ID"
 msgstr "ID Akti"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:32
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:29
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:32
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
+#: templates/djangocms_moderation/emails/moderation-request/request.html:29
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:21
 msgid "Admin Url"
 msgstr "URL përgjegjësi"
 
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:2
 #: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:2
 #, python-format
 msgid ""
@@ -975,10 +1011,12 @@ msgstr ""
 "koleksioni\n"
 "%(collection_name)s janë anuluar\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:7
 msgid "Cancelled moderation requests"
 msgstr "Kërkesa moderimi të anuluara"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:2
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:2
 #, python-format
 msgid ""
@@ -990,6 +1028,7 @@ msgstr ""
 "Tungjatjeta %(collection_author)s, %(by_user)s ka hedhur poshtë disa\n"
 "kërkesa moderimi te koleksioni %(collection_name)s.\n"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:7
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:7
 msgid ""
 "You can resubmit the necessary changes for another review, or remove the "
@@ -998,6 +1037,7 @@ msgstr ""
 "Mund të riparashtroni ndryshimet e nevojshme për një tjetër shqyrtim, ose të "
 "hiqni kërkesat e moderimit nga koleksioni."
 
+#: templates/djangocms_moderation/emails/moderation-request/request.html:2
 #: templates/djangocms_moderation/emails/moderation-request/request.txt:2
 #, python-format
 msgid ""
@@ -1009,7 +1049,8 @@ msgstr ""
 "Tungjatjeta, %(by_user)s ka kërkuar miratimin tuaj\n"
 "për ndryshime te koleksioni %(collection_name)s.\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/request.html:8
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:7
 msgid "Items included in this request"
 msgstr "Objekte të përfshirë në këtë kërkesë"
 
@@ -1054,7 +1095,7 @@ msgid "Cancel this collection"
 msgstr "Anuloje këtë koleksion"
 
 #: templates/djangocms_moderation/moderation_request_change_list.html:35
-#: views.py:226
+#: views.py:244
 msgid "Submit collection for review"
 msgstr "Parashtroni koleksion për shqyrtim"
 
@@ -1073,21 +1114,21 @@ msgstr "Formularë të Plotësuar"
 msgid "View Requests"
 msgstr "Shihni Kërkesa"
 
-#: views.py:82
+#: views.py:99
 #, python-format
 msgid "%(count)d item successfully added to moderation collection"
 msgid_plural "%(count)d items successfully added to moderation collection"
 msgstr[0] "U shtua me sukses %(count)d zë te koleksion moderimi"
 msgstr[1] "U shtuan me sukses %(count)d zëra te koleksion moderimi"
 
-#: views.py:214
+#: views.py:232
 msgid "Your collection has been submitted for review"
 msgstr "Koleksioni juaj u parashtrua për shqyrtim"
 
-#: views.py:255
+#: views.py:273
 msgid "Your collection has been cancelled"
 msgstr "Koleksioni juaj u anulua"
 
-#: views.py:264
+#: views.py:282
 msgid "Cancel collection"
 msgstr "Anuloje koleksionin"
