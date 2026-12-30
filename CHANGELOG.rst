@@ -25,6 +25,13 @@ unreleased
   participants of the moderation and to superusers.
 * fix: Nested content is only added to a moderation collection along with its
   page if the collection's author has change permission for it.
+* fix: Moderation requests can only be approved or sent for rework while they
+  are active and their collection is in review. Approving a request of a
+  cancelled collection re-activated it with the approvals given before the
+  cancellation, so that content changed in between could be published without
+  a full review. Cancelling a collection now also discards the approvals
+  given so far, and versions cannot be published or unpublished through a
+  cancelled collection.
 
 
 2.5.1 (2026-10-10)

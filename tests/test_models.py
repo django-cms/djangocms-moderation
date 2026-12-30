@@ -225,6 +225,12 @@ class ModerationRequestTest(AssertQueryMixin, BaseTestCase):
         self.assertFalse(
             self.moderation_request3.user_can_take_moderation_action(self.user)
         )
+        # Moderation actions can only be taken while the collection is in review
+        self.assertFalse(
+            self.moderation_request3.user_can_take_moderation_action(self.user2)
+        )
+        self.moderation_request3.collection.status = constants.IN_REVIEW
+        self.moderation_request3.collection.save()
         self.assertTrue(
             self.moderation_request3.user_can_take_moderation_action(self.user2)
         )
