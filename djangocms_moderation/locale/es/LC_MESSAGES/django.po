@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 17:48+0000\n"
+"POT-Creation-Date: 2026-12-30 22:02+0100\n"
 "PO-Revision-Date: 2026-06-13 00:00+0200\n"
 "Last-Translator: Fabian Braun <fsbraun@gmx.de>\n"
 "Language-Team: Spanish\n"
@@ -19,12 +19,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin.py:68 models.py:735
+#: admin.py:68 models.py:853
 #: templates/djangocms_moderation/comment_list.html:10
 msgid "Action"
 msgstr "Acción"
 
-#: admin.py:69 models.py:736
+#: admin.py:69 models.py:854
 msgid "Actions"
 msgstr "Acciones"
 
@@ -48,23 +48,23 @@ msgstr "Por {user}"
 msgid "Form Submission"
 msgstr "Envío de formulario"
 
-#: admin.py:186 admin.py:1217
+#: admin.py:225 admin.py:1347
 msgid "actions"
 msgstr "acciones"
 
-#: admin.py:220
+#: admin.py:259
 msgid "ID"
 msgstr "ID"
 
-#: admin.py:233
+#: admin.py:286
 msgid "Content type"
 msgstr "Tipo de contenido"
 
-#: admin.py:241
+#: admin.py:294
 msgid "Title"
 msgstr "Título"
 
-#: admin.py:247
+#: admin.py:300
 #: templates/admin/djangocms_moderation/moderationrequest/approve_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/delete_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/publish_confirmation.html:22
@@ -75,97 +75,97 @@ msgstr "Título"
 msgid "Author"
 msgstr "Autor"
 
-#: admin.py:253
+#: admin.py:306
 msgid "Preview"
 msgstr "Vista previa"
 
-#: admin.py:273
+#: admin.py:326
 msgid "Reviewer"
 msgstr "Revisor"
 
-#: admin.py:294
+#: admin.py:347
 msgid "Ready for unpublishing"
 msgstr "Listo para despublicar"
 
-#: admin.py:296
+#: admin.py:349
 msgid "Ready for publishing"
 msgstr "Listo para publicar"
 
-#: admin.py:298
+#: admin.py:351
 msgid "Pending author rework"
 msgstr "Pendiente de corrección por el autor"
 
-#: admin.py:302
+#: admin.py:355
 #, python-format
 msgid "Pending %(role)s approval"
 msgstr "Pendiente de aprobación de %(role)s"
 
-#: admin.py:311
+#: admin.py:364
 #, python-format
 msgid "%(action)s by %(name)s"
 msgstr "%(action)s por %(name)s"
 
-#: admin.py:313
+#: admin.py:366
 msgid "Ready for submission"
 msgstr "Listo para enviar"
 
-#: admin.py:482
+#: admin.py:542
 #, python-format
 msgid "%(count)d request successfully deleted"
 msgid_plural "%(count)d requests successfully deleted"
 msgstr[0] "%(count)d solicitud eliminada correctamente"
 msgstr[1] "%(count)d solicitudes eliminadas correctamente"
 
-#: admin.py:645
+#: admin.py:718
 #, python-format
 msgid "%(count)d request successfully resubmitted for review"
 msgid_plural "%(count)d requests successfully resubmitted for review"
 msgstr[0] "%(count)d solicitud reenviada correctamente para revisión"
 msgstr[1] "%(count)d solicitudes reenviadas correctamente para revisión"
 
-#: admin.py:705
+#: admin.py:778
 #, python-format
 msgid "%(count)d request successfully unpublished"
 msgid_plural "%(count)d requests successfully unpublished"
 msgstr[0] "%(count)d solicitud despublicada correctamente"
 msgstr[1] "%(count)d solicitudes despublicadas correctamente"
 
-#: admin.py:710
+#: admin.py:783
 #, python-format
 msgid "%(count)d request could not be unpublished: %(reasons)s"
 msgid_plural "%(count)d requests could not be unpublished: %(reasons)s"
 msgstr[0] "%(count)d solicitud no se pudo despublicar: %(reasons)s"
 msgstr[1] "%(count)d solicitudes no se pudieron despublicar: %(reasons)s"
 
-#: admin.py:716
+#: admin.py:789
 #, python-format
 msgid "%(count)d request successfully published"
 msgid_plural "%(count)d requests successfully published"
 msgstr[0] "%(count)d solicitud publicada correctamente"
 msgstr[1] "%(count)d solicitudes publicadas correctamente"
 
-#: admin.py:721
+#: admin.py:794
 #, python-format
 msgid "%(count)d request could not be published: %(reasons)s"
 msgid_plural "%(count)d requests could not be published: %(reasons)s"
 msgstr[0] "%(count)d solicitud no se pudo publicar: %(reasons)s"
 msgstr[1] "%(count)d solicitudes no se pudieron publicar: %(reasons)s"
 
-#: admin.py:796
+#: admin.py:865
 #, python-format
 msgid "%(count)d request successfully submitted for rework"
 msgid_plural "%(count)d requests successfully submitted for rework"
 msgstr[0] "%(count)d solicitud enviada correctamente para corrección"
 msgstr[1] "%(count)d solicitudes enviadas correctamente para corrección"
 
-#: admin.py:903
+#: admin.py:968
 #, python-format
 msgid "%(count)d request successfully approved"
 msgid_plural "%(count)d requests successfully approved"
 msgstr[0] "%(count)d solicitud aprobada correctamente"
 msgstr[1] "%(count)d solicitudes aprobadas correctamente"
 
-#: admin.py:914
+#: admin.py:979
 #, python-format
 msgid ""
 "%(count)d request was not approved because you do not have permission to "
@@ -179,14 +179,14 @@ msgstr[1] ""
 "%(count)d solicitudes no fueron aprobadas porque no tiene permiso para "
 "aprobarlas"
 
-#: admin.py:927
+#: admin.py:992
 #, python-format
 msgid "%(count)d request was already approved"
 msgid_plural "%(count)d requests were already approved"
 msgstr[0] "%(count)d solicitud ya estaba aprobada"
 msgstr[1] "%(count)d solicitudes ya estaban aprobadas"
 
-#: admin.py:938
+#: admin.py:1003
 #, python-format
 msgid ""
 "%(count)d request was already approved by you or your team and is awaiting "
@@ -201,7 +201,7 @@ msgstr[1] ""
 "%(count)d solicitudes ya fueron aprobadas por usted o su equipo y están a la "
 "espera de otros revisores"
 
-#: admin.py:951
+#: admin.py:1016
 #, python-format
 msgid ""
 "%(count)d request could not be approved because it has been rejected and "
@@ -216,44 +216,44 @@ msgstr[1] ""
 "%(count)d solicitudes no pudieron ser aprobadas porque han sido rechazadas y "
 "deben ser reenviadas por sus autores"
 
-#: admin.py:1024
+#: admin.py:1115
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:10
 msgid "Collection comments"
 msgstr "Comentarios de la colección"
 
-#: admin.py:1075
+#: admin.py:1171
 msgid "User"
 msgstr "Usuario"
 
-#: admin.py:1114
+#: admin.py:1236
 msgid "Request comments"
 msgstr "Comentarios de la solicitud"
 
-#: admin.py:1210
+#: admin.py:1340
 msgid "reviewers"
 msgstr "revisores"
 
-#: admin.py:1233
+#: admin.py:1363
 msgid "Modify collection"
 msgstr "Modificar colección"
 
-#: admin.py:1382 models.py:501
+#: admin.py:1515 models.py:598
 msgid "Request"
 msgstr "Solicitud"
 
-#: admin.py:1388
+#: admin.py:1521
 msgid "By User"
 msgstr "Por usuario"
 
-#: admin.py:1394
+#: admin.py:1527
 msgid "Form Data"
 msgstr "Datos del formulario"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Question"
 msgstr "Pregunta"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Answer"
 msgstr "Respuesta"
 
@@ -311,11 +311,13 @@ msgstr "La versión no está en estado publicado"
 msgid "django CMS Moderation"
 msgstr "django CMS Moderation"
 
-#: cms_toolbars.py:80 monkeypatch.py:46
+#: cms_toolbars.py:80
+#: templates/djangocms_moderation/icons/submit_for_moderation.html:3
 msgid "Submit for moderation"
 msgstr "Enviar a moderación"
 
-#: cms_toolbars.py:83 monkeypatch.py:49
+#: cms_toolbars.py:83
+#: templates/djangocms_moderation/icons/submit_for_unpublishing.html:3
 msgid "Submit for unpublishing"
 msgstr "Enviar para despublicación"
 
@@ -404,25 +406,27 @@ msgstr "En revisión"
 msgid "Archived"
 msgstr "Archivado"
 
-#: emails.py:16
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:8
+#: emails.py:32
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:8
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:7
 msgid "Approved moderation requests"
 msgstr "Solicitudes de moderación aprobadas"
 
-#: emails.py:17
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:11
+#: emails.py:33
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:11
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:9
 msgid "Rejected moderation requests"
 msgstr "Solicitudes de moderación rechazadas"
 
-#: emails.py:18
+#: emails.py:34
 msgid "Request for moderation deleted"
 msgstr "Solicitud de moderación eliminada"
 
-#: emails.py:86
+#: emails.py:137
 msgid "Review requested"
 msgstr "Revisión solicitada"
 
-#: filters.py:18 forms.py:74 models.py:241
+#: filters.py:18 forms.py:84 models.py:248
 msgid "moderator"
 msgstr "moderador"
 
@@ -434,16 +438,20 @@ msgstr "revisor"
 msgid "All"
 msgstr "Todos"
 
-#: forms.py:77
+#: forms.py:45
+msgid "A workflow must contain at least one step."
+msgstr "Un flujo de trabajo debe contener al menos un paso."
+
+#: forms.py:87
 msgid "comment"
 msgstr "comentario"
 
-#: forms.py:110 forms.py:244
+#: forms.py:120 forms.py:264
 #, python-brace-format
 msgid "Any {role}"
 msgstr "Cualquier {role}"
 
-#: forms.py:170
+#: forms.py:180
 #, python-format
 msgid ""
 "Select one of your own collections that is still collecting items and is set "
@@ -452,33 +460,44 @@ msgstr ""
 "Seleccione una de sus propias colecciones que siga recopilando elementos y "
 "esté configurada como %(action)s."
 
-#: forms.py:218
+#: forms.py:232
 msgid ""
-"Your item is either locked, not enabled for moderation,or is part of another "
-"active moderation request"
+"Your item is either locked, not enabled for moderation, is part of another "
+"active moderation request, or you do not have permission to change it"
 msgid_plural ""
-"Your items are either locked, not enabled for moderation,or are part of "
-"another active moderation request"
+"Your items are either locked, not enabled for moderation, are part of "
+"another active moderation request, or you do not have permission to change "
+"them"
 msgstr[0] ""
-"Su elemento está bloqueado, no está habilitado para moderación o forma parte "
-"de otra solicitud de moderación activa"
+"Su elemento está bloqueado, no está habilitado para moderación, forma parte "
+"de otra solicitud de moderación activa o usted no tiene permiso para "
+"modificarlo"
 msgstr[1] ""
-"Sus elementos están bloqueados, no están habilitados para moderación o "
-"forman parte de otra solicitud de moderación activa"
+"Sus elementos están bloqueados, no están habilitados para moderación, forman "
+"parte de otra solicitud de moderación activa o usted no tiene permiso para "
+"modificarlos"
 
-#: forms.py:230
+#: forms.py:246
 msgid "Select review group"
 msgstr "Seleccionar grupo de revisión"
 
-#: forms.py:251
+#: forms.py:272 models.py:334
+msgid ""
+"The workflow must contain at least one step before this collection can be "
+"submitted for review."
+msgstr ""
+"El flujo de trabajo debe contener al menos un paso antes de que esta "
+"colección pueda enviarse a revisión."
+
+#: forms.py:275
 msgid "This collection can't be submitted for a review"
 msgstr "Esta colección no puede enviarse a revisión"
 
-#: forms.py:268
+#: forms.py:292
 msgid "This collection can't be cancelled"
 msgstr "Esta colección no puede cancelarse"
 
-#: forms.py:311
+#: forms.py:335
 msgid "You can only change your own comments"
 msgstr "Solo puede modificar sus propios comentarios"
 
@@ -534,7 +553,7 @@ msgstr "usuario"
 msgid "group"
 msgstr "grupo"
 
-#: models.py:106 models.py:825
+#: models.py:106 models.py:943
 msgid "confirmation page"
 msgstr "página de confirmación"
 
@@ -594,40 +613,40 @@ msgstr "Flujo de trabajo"
 msgid "Workflows"
 msgstr "Flujos de trabajo"
 
-#: models.py:189
+#: models.py:196
 msgid "Can't have two default workflows, only one is allowed."
 msgstr ""
 "No puede haber dos flujos de trabajo predeterminados, solo se permite uno."
 
-#: models.py:199
+#: models.py:206
 msgid "role"
 msgstr "rol"
 
-#: models.py:201
+#: models.py:208
 msgid "is mandatory"
 msgstr "es obligatorio"
 
-#: models.py:204 models.py:245
+#: models.py:211 models.py:252
 msgid "workflow"
 msgstr "flujo de trabajo"
 
-#: models.py:213
+#: models.py:220
 msgid "Step"
 msgstr "Paso"
 
-#: models.py:214
+#: models.py:221
 msgid "Steps"
 msgstr "Pasos"
 
-#: models.py:238
+#: models.py:245
 msgid "collection name"
 msgstr "nombre de la colección"
 
-#: models.py:255
+#: models.py:262
 msgid "action"
 msgstr "acción"
 
-#: models.py:261
+#: models.py:268
 msgid ""
 "Whether approving this collection publishes its content or unpublishes it. "
 "The review workflow is the same for both."
@@ -635,51 +654,64 @@ msgstr ""
 "Si al aprobar esta colección se publica su contenido o se despublica. El "
 "flujo de revisión es el mismo para ambos."
 
-#: models.py:271
+#: models.py:278
 msgid "collection"
 msgstr "colección"
 
-#: models.py:273
+#: models.py:279
+#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
+#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
+#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
+msgid "Collections"
+msgstr "Colecciones"
+
+#: models.py:281
 msgid "Can change collection author"
 msgstr "Puede cambiar el autor de la colección"
 
-#: models.py:274
+#: models.py:282
 msgid "Can cancel collection"
 msgstr "Puede cancelar la colección"
 
-#: models.py:375
+#: models.py:388
 msgid "Cancelled collection"
 msgstr "Colección cancelada"
 
-#: models.py:458 models.py:720
+#: models.py:475 models.py:838
 msgid "moderation_request"
 msgstr "solicitud de moderación"
 
-#: models.py:476
+#: models.py:480
+msgid "parent"
+msgstr "elemento superior"
+
+#: models.py:573
 msgid "version"
 msgstr "versión"
 
-#: models.py:479
+#: models.py:576
 msgid "language"
 msgstr "idioma"
 
-#: models.py:482
+#: models.py:579
 msgid "is active"
 msgstr "está activa"
 
-#: models.py:484
+#: models.py:581
 msgid "date sent"
 msgstr "fecha de envío"
 
-#: models.py:486
+#: models.py:583
 msgid "compliance number"
 msgstr "número de conformidad"
 
-#: models.py:495 models.py:780
+#: models.py:592 models.py:898
 msgid "author"
 msgstr "autor"
 
-#: models.py:502
+#: models.py:599
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_list.html:10
@@ -687,47 +719,47 @@ msgstr "autor"
 msgid "Requests"
 msgstr "Solicitudes"
 
-#: models.py:683
+#: models.py:801
 msgid "status"
 msgstr "estado"
 
-#: models.py:688 models.py:817
+#: models.py:806 models.py:935
 msgid "by user"
 msgstr "por usuario"
 
-#: models.py:694
+#: models.py:812
 msgid "to user"
 msgstr "a usuario"
 
-#: models.py:702
+#: models.py:820
 msgid "to role"
 msgstr "a rol"
 
-#: models.py:712
+#: models.py:830
 msgid "step approved"
 msgstr "paso aprobado"
 
-#: models.py:717 models.py:778
+#: models.py:835 models.py:896
 msgid "message"
 msgstr "mensaje"
 
-#: models.py:725
+#: models.py:843
 msgid "date taken"
 msgstr "fecha de la acción"
 
-#: models.py:805
+#: models.py:923
 msgid "moderation request"
 msgstr "solicitud de moderación"
 
-#: models.py:811
+#: models.py:929
 msgid "for step"
 msgstr "para el paso"
 
-#: models.py:834
+#: models.py:952
 msgid "Confirmation Form Submission"
 msgstr "Envío de formulario de confirmación"
 
-#: models.py:835
+#: models.py:953
 msgid "Confirmation Form Submissions"
 msgstr "Envíos de formularios de confirmación"
 
@@ -772,14 +804,6 @@ msgstr ""
 #: templates/djangocms_moderation/moderation_request_change_list.html:42
 msgid "Home"
 msgstr "Inicio"
-
-#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
-#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
-#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
-msgid "Collections"
-msgstr "Colecciones"
 
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:11
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:11
@@ -921,10 +945,14 @@ msgid "View Comments"
 msgstr "Ver comentarios"
 
 #: templates/djangocms_moderation/comment_list.html:8
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:20
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:23
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:15
+#: templates/djangocms_moderation/emails/moderation-request/request.html:20
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:13
 msgid "Comment"
 msgstr "Comentario"
 
@@ -945,6 +973,7 @@ msgstr "Siguiente"
 msgid "Edit Collection Settings"
 msgstr "Editar configuración de la colección"
 
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:2
 #: templates/djangocms_moderation/emails/moderation-request/approved.txt:2
 #, python-format
 msgid ""
@@ -956,21 +985,30 @@ msgstr ""
 "Hola %(collection_author)s, %(by_user)s ha aprobado algunas solicitudes\n"
 "de moderación en la colección %(collection_name)s.\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:28
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:25
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:28
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:19
+#: templates/djangocms_moderation/emails/moderation-request/request.html:25
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:17
 #: templates/djangocms_moderation/moderation_request_change_list.html:18
 msgid "Job ID"
 msgstr "ID de trabajo"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:32
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:29
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:32
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
+#: templates/djangocms_moderation/emails/moderation-request/request.html:29
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:21
 msgid "Admin Url"
 msgstr "URL de administración"
 
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:2
 #: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:2
 #, python-format
 msgid ""
@@ -984,10 +1022,12 @@ msgstr ""
 "colección\n"
 "%(collection_name)s han sido canceladas\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:7
 msgid "Cancelled moderation requests"
 msgstr "Solicitudes de moderación canceladas"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:2
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:2
 #, python-format
 msgid ""
@@ -999,6 +1039,7 @@ msgstr ""
 "Hola %(collection_author)s, %(by_user)s ha rechazado algunas solicitudes\n"
 "de moderación en la colección %(collection_name)s.\n"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:7
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:7
 msgid ""
 "You can resubmit the necessary changes for another review, or remove the "
@@ -1007,6 +1048,7 @@ msgstr ""
 "Puede reenviar los cambios necesarios para otra revisión, o quitar las "
 "solicitudes de moderación de la colección."
 
+#: templates/djangocms_moderation/emails/moderation-request/request.html:2
 #: templates/djangocms_moderation/emails/moderation-request/request.txt:2
 #, python-format
 msgid ""
@@ -1018,7 +1060,8 @@ msgstr ""
 "Hola, %(by_user)s ha solicitado su aprobación para\n"
 "los cambios en la colección %(collection_name)s.\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/request.html:8
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:7
 msgid "Items included in this request"
 msgstr "Elementos incluidos en esta solicitud"
 
@@ -1064,7 +1107,7 @@ msgid "Cancel this collection"
 msgstr "Cancelar esta colección"
 
 #: templates/djangocms_moderation/moderation_request_change_list.html:35
-#: views.py:226
+#: views.py:244
 msgid "Submit collection for review"
 msgstr "Enviar la colección a revisión"
 
@@ -1083,7 +1126,7 @@ msgstr "Formularios completados"
 msgid "View Requests"
 msgstr "Ver solicitudes"
 
-#: views.py:82
+#: views.py:99
 #, python-format
 msgid "%(count)d item successfully added to moderation collection"
 msgid_plural "%(count)d items successfully added to moderation collection"
@@ -1092,14 +1135,14 @@ msgstr[0] ""
 msgstr[1] ""
 "%(count)d elementos añadidos correctamente a la colección de moderación"
 
-#: views.py:214
+#: views.py:232
 msgid "Your collection has been submitted for review"
 msgstr "Su colección ha sido enviada a revisión"
 
-#: views.py:255
+#: views.py:273
 msgid "Your collection has been cancelled"
 msgstr "Su colección ha sido cancelada"
 
-#: views.py:264
+#: views.py:282
 msgid "Cancel collection"
 msgstr "Cancelar colección"

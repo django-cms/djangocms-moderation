@@ -395,7 +395,7 @@ class ModerationCollection(models.Model):
         Collection should be archived if all moderation requests are moderated
         :return: <bool>
         """
-        if self.status in [constants.COLLECTING, constants.ARCHIVED]:
+        if self.status in [constants.COLLECTING, constants.ARCHIVED, constants.CANCELLED]:
             return False
         # TODO this is not efficient, is there a better way?
         for mr in self.moderation_requests.all():
@@ -454,8 +454,12 @@ class ModerationCollection(models.Model):
                 version.versionable.grouping_values(parent),
                 state=child_state,
             ):
-                # Don't add the version if it's already part of the collection or locked by another user
-                if version_is_unlocked_for_moderation(child_version, version.created_by):
+                # Don't add the version if it's already part of the collection or locked by another user.
+                # Being in a collection blocks everybody else from working on the content, so the
+                # collection's author must also be allowed to change it.
+                if version_is_unlocked_for_moderation(
+                    child_version, version.created_by
+                ) and child_version.has_change_permission(self.author):
                     _, _added_items = self.add_version(
                         child_version, parent=parent_node, include_children=True
                     )
@@ -616,11 +620,22 @@ class ModerationRequest(models.Model):
     def is_approved(self):
         return self.is_active and not self.has_required_pending_steps()
 
+    def is_cancelled(self):
+        return self.collection.status == constants.CANCELLED
+
     def version_can_be_published(self):
-        return self.is_approved() and self.version.can_be_published()
+        return (
+            self.is_approved()
+            and not self.is_cancelled()
+            and self.version.can_be_published()
+        )
 
     def version_can_be_unpublished(self):
-        return self.is_approved() and self.version.can_be_unpublished()
+        return (
+            self.is_approved()
+            and not self.is_cancelled()
+            and self.version.can_be_unpublished()
+        )
 
     def is_rejected(self):
         last_action = self.get_last_action()
@@ -636,10 +651,13 @@ class ModerationRequest(models.Model):
         else:
             step_approved = None
 
-        if is_rejected:
+        if is_rejected or action == constants.ACTION_CANCELLED:
             # This workflow is now rejected, so it needs to be resubmitted by
             # the content author, so lets mark all the actions taken
-            # so far as archived. They need to be re-taken
+            # so far as archived. They need to be re-taken.
+            # A cancelled request is not reviewed any further and the content
+            # can be changed again: approvals given so far must not count for
+            # whatever happens to it afterwards.
             self.actions.all().update(is_archived=True)
 
         # If request is Rejected or Resubmitted, it still counts as active
@@ -715,6 +733,13 @@ class ModerationRequest(models.Model):
         Can this user approve or reject the moderation request
         for the current step?
         """
+        if not self.is_active or self.collection.status != constants.IN_REVIEW:
+            # Only requests under review can be approved or rejected. Taking
+            # an action re-activates the request, so a cancelled or finished
+            # request, or one whose collection is not (or no longer) in
+            # review, must not be actionable.
+            return False
+
         if self.is_rejected():
             # If the last action was a rejection, no one can approve or
             # reject the current action (content author can now act on the

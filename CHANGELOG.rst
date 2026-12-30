@@ -2,13 +2,36 @@
 Changelog
 =========
 
-unreleased
-==========
+2.5.2 (2026-12-30)
+==================
 
 * fix: Allow deleting versions and their related moderation requests, form
   submissions and comments when ``DJANGOCMS_VERSIONING_ALLOW_DELETING_VERSIONS``
   is enabled and the user has the corresponding delete permissions (#423).
   Fix rendering form submissions on the deletion confirmation page.
+* fix: Only participants of a moderation (the collection author and its
+  reviewers) can add comments, and only under their own name. Comments can
+  only be changed by their author.
+* fix: The approve and rework confirmation pages are only shown to participants
+  of the moderation.
+* fix: Adding content to a moderation collection requires change permission
+  for that content. The contents of other users' collections are no longer
+  listed when adding items.
+* fix: "Remove selected" only removes moderation requests of the collection
+  it is called for; a collection author can no longer remove the requests of
+  other users' collections. The change, delete and history views of single
+  moderation request tree nodes are disabled.
+* fix: The list of a collection's moderation requests is only shown to
+  participants of the moderation and to superusers.
+* fix: Nested content is only added to a moderation collection along with its
+  page if the collection's author has change permission for it.
+* fix: Moderation requests can only be approved or sent for rework while they
+  are active and their collection is in review. Approving a request of a
+  cancelled collection re-activated it with the approvals given before the
+  cancellation, so that content changed in between could be published without
+  a full review. Cancelling a collection now also discards the approvals
+  given so far, and versions cannot be published or unpublished through a
+  cancelled collection (reported by Vasilii Rozhnikov).
 
 
 2.5.1 (2026-10-10)

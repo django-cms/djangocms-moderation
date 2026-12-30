@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 17:48+0000\n"
+"POT-Creation-Date: 2026-12-30 22:02+0100\n"
 "PO-Revision-Date: 2026-06-29 00:00+0000\n"
 "Last-Translator: Fabian Braun <fsbraun@gmx.de>, 2026\n"
 "Language-Team: Hindi (https://app.transifex.com/divio/teams/58664/hi/)\n"
@@ -21,12 +21,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin.py:68 models.py:735
+#: admin.py:68 models.py:853
 #: templates/djangocms_moderation/comment_list.html:10
 msgid "Action"
 msgstr "कार्रवाई"
 
-#: admin.py:69 models.py:736
+#: admin.py:69 models.py:854
 msgid "Actions"
 msgstr "कार्रवाइयाँ"
 
@@ -50,23 +50,23 @@ msgstr "{user} द्वारा"
 msgid "Form Submission"
 msgstr "फ़ॉर्म सबमिशन"
 
-#: admin.py:186 admin.py:1217
+#: admin.py:225 admin.py:1347
 msgid "actions"
 msgstr "कार्रवाइयाँ"
 
-#: admin.py:220
+#: admin.py:259
 msgid "ID"
 msgstr "ID"
 
-#: admin.py:233
+#: admin.py:286
 msgid "Content type"
 msgstr "सामग्री प्रकार"
 
-#: admin.py:241
+#: admin.py:294
 msgid "Title"
 msgstr "शीर्षक"
 
-#: admin.py:247
+#: admin.py:300
 #: templates/admin/djangocms_moderation/moderationrequest/approve_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/delete_confirmation.html:22
 #: templates/admin/djangocms_moderation/moderationrequest/publish_confirmation.html:22
@@ -77,97 +77,97 @@ msgstr "शीर्षक"
 msgid "Author"
 msgstr "लेखक"
 
-#: admin.py:253
+#: admin.py:306
 msgid "Preview"
 msgstr "पूर्वावलोकन"
 
-#: admin.py:273
+#: admin.py:326
 msgid "Reviewer"
 msgstr "समीक्षक"
 
-#: admin.py:294
+#: admin.py:347
 msgid "Ready for unpublishing"
 msgstr "अप्रकाशित करने के लिए तैयार"
 
-#: admin.py:296
+#: admin.py:349
 msgid "Ready for publishing"
 msgstr "प्रकाशन के लिए तैयार"
 
-#: admin.py:298
+#: admin.py:351
 msgid "Pending author rework"
 msgstr "लेखक द्वारा पुनः कार्य लंबित"
 
-#: admin.py:302
+#: admin.py:355
 #, python-format
 msgid "Pending %(role)s approval"
 msgstr "%(role)s की स्वीकृति लंबित"
 
-#: admin.py:311
+#: admin.py:364
 #, python-format
 msgid "%(action)s by %(name)s"
 msgstr "%(name)s द्वारा %(action)s"
 
-#: admin.py:313
+#: admin.py:366
 msgid "Ready for submission"
 msgstr "सबमिशन के लिए तैयार"
 
-#: admin.py:482
+#: admin.py:542
 #, python-format
 msgid "%(count)d request successfully deleted"
 msgid_plural "%(count)d requests successfully deleted"
 msgstr[0] "%(count)d अनुरोध सफलतापूर्वक हटाया गया"
 msgstr[1] "%(count)d अनुरोध सफलतापूर्वक हटाए गए"
 
-#: admin.py:645
+#: admin.py:718
 #, python-format
 msgid "%(count)d request successfully resubmitted for review"
 msgid_plural "%(count)d requests successfully resubmitted for review"
 msgstr[0] "%(count)d अनुरोध सफलतापूर्वक समीक्षा के लिए पुनः सबमिट किया गया"
 msgstr[1] "%(count)d अनुरोध सफलतापूर्वक समीक्षा के लिए पुनः सबमिट किए गए"
 
-#: admin.py:705
+#: admin.py:778
 #, python-format
 msgid "%(count)d request successfully unpublished"
 msgid_plural "%(count)d requests successfully unpublished"
 msgstr[0] "%(count)d अनुरोध सफलतापूर्वक अप्रकाशित किया गया"
 msgstr[1] "%(count)d अनुरोध सफलतापूर्वक अप्रकाशित किए गए"
 
-#: admin.py:710
+#: admin.py:783
 #, python-format
 msgid "%(count)d request could not be unpublished: %(reasons)s"
 msgid_plural "%(count)d requests could not be unpublished: %(reasons)s"
 msgstr[0] "%(count)d अनुरोध अप्रकाशित नहीं किया जा सका: %(reasons)s"
 msgstr[1] "%(count)d अनुरोध अप्रकाशित नहीं किए जा सके: %(reasons)s"
 
-#: admin.py:716
+#: admin.py:789
 #, python-format
 msgid "%(count)d request successfully published"
 msgid_plural "%(count)d requests successfully published"
 msgstr[0] "%(count)d अनुरोध सफलतापूर्वक प्रकाशित किया गया"
 msgstr[1] "%(count)d अनुरोध सफलतापूर्वक प्रकाशित किए गए"
 
-#: admin.py:721
+#: admin.py:794
 #, python-format
 msgid "%(count)d request could not be published: %(reasons)s"
 msgid_plural "%(count)d requests could not be published: %(reasons)s"
 msgstr[0] "%(count)d अनुरोध प्रकाशित नहीं किया जा सका: %(reasons)s"
 msgstr[1] "%(count)d अनुरोध प्रकाशित नहीं किए जा सके: %(reasons)s"
 
-#: admin.py:796
+#: admin.py:865
 #, python-format
 msgid "%(count)d request successfully submitted for rework"
 msgid_plural "%(count)d requests successfully submitted for rework"
 msgstr[0] "%(count)d अनुरोध सफलतापूर्वक पुनः कार्य के लिए सबमिट किया गया"
 msgstr[1] "%(count)d अनुरोध सफलतापूर्वक पुनः कार्य के लिए सबमिट किए गए"
 
-#: admin.py:903
+#: admin.py:968
 #, python-format
 msgid "%(count)d request successfully approved"
 msgid_plural "%(count)d requests successfully approved"
 msgstr[0] "%(count)d अनुरोध सफलतापूर्वक स्वीकृत किया गया"
 msgstr[1] "%(count)d अनुरोध सफलतापूर्वक स्वीकृत किए गए"
 
-#: admin.py:914
+#: admin.py:979
 #, python-format
 msgid ""
 "%(count)d request was not approved because you do not have permission to "
@@ -180,14 +180,14 @@ msgstr[0] ""
 msgstr[1] ""
 "%(count)d अनुरोध स्वीकृत नहीं किए गए क्योंकि आपके पास इन्हें स्वीकृत करने की अनुमति नहीं है"
 
-#: admin.py:927
+#: admin.py:992
 #, python-format
 msgid "%(count)d request was already approved"
 msgid_plural "%(count)d requests were already approved"
 msgstr[0] "%(count)d अनुरोध पहले ही स्वीकृत किया जा चुका था"
 msgstr[1] "%(count)d अनुरोध पहले ही स्वीकृत किए जा चुके थे"
 
-#: admin.py:938
+#: admin.py:1003
 #, python-format
 msgid ""
 "%(count)d request was already approved by you or your team and is awaiting "
@@ -202,7 +202,7 @@ msgstr[1] ""
 "%(count)d अनुरोध आपके या आपकी टीम द्वारा पहले ही स्वीकृत किए जा चुके हैं और अन्य "
 "समीक्षकों की प्रतीक्षा में हैं"
 
-#: admin.py:951
+#: admin.py:1016
 #, python-format
 msgid ""
 "%(count)d request could not be approved because it has been rejected and "
@@ -217,44 +217,44 @@ msgstr[1] ""
 "%(count)d अनुरोध स्वीकृत नहीं किए जा सके क्योंकि इन्हें अस्वीकृत कर दिया गया है और इनके "
 "लेखकों द्वारा पुनः सबमिट किए जाने चाहिए"
 
-#: admin.py:1024
+#: admin.py:1115
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:10
 msgid "Collection comments"
 msgstr "संग्रह टिप्पणियाँ"
 
-#: admin.py:1075
+#: admin.py:1171
 msgid "User"
 msgstr "उपयोगकर्ता"
 
-#: admin.py:1114
+#: admin.py:1236
 msgid "Request comments"
 msgstr "अनुरोध टिप्पणियाँ"
 
-#: admin.py:1210
+#: admin.py:1340
 msgid "reviewers"
 msgstr "समीक्षक"
 
-#: admin.py:1233
+#: admin.py:1363
 msgid "Modify collection"
 msgstr "संग्रह संशोधित करें"
 
-#: admin.py:1382 models.py:501
+#: admin.py:1515 models.py:598
 msgid "Request"
 msgstr "अनुरोध"
 
-#: admin.py:1388
+#: admin.py:1521
 msgid "By User"
 msgstr "उपयोगकर्ता द्वारा"
 
-#: admin.py:1394
+#: admin.py:1527
 msgid "Form Data"
 msgstr "फ़ॉर्म डेटा"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Question"
 msgstr "प्रश्न"
 
-#: admin.py:1402
+#: admin.py:1535
 msgid "Answer"
 msgstr "उत्तर"
 
@@ -310,11 +310,13 @@ msgstr "संस्करण प्रकाशित स्थिति मे
 msgid "django CMS Moderation"
 msgstr "django CMS मॉडरेशन"
 
-#: cms_toolbars.py:80 monkeypatch.py:46
+#: cms_toolbars.py:80
+#: templates/djangocms_moderation/icons/submit_for_moderation.html:3
 msgid "Submit for moderation"
 msgstr "मॉडरेशन के लिए सबमिट करें"
 
-#: cms_toolbars.py:83 monkeypatch.py:49
+#: cms_toolbars.py:83
+#: templates/djangocms_moderation/icons/submit_for_unpublishing.html:3
 msgid "Submit for unpublishing"
 msgstr "अप्रकाशन के लिए सबमिट करें"
 
@@ -403,25 +405,27 @@ msgstr "समीक्षा में"
 msgid "Archived"
 msgstr "संग्रहीत"
 
-#: emails.py:16
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:8
+#: emails.py:32
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:8
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:7
 msgid "Approved moderation requests"
 msgstr "स्वीकृत मॉडरेशन अनुरोध"
 
-#: emails.py:17
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:11
+#: emails.py:33
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:11
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:9
 msgid "Rejected moderation requests"
 msgstr "अस्वीकृत मॉडरेशन अनुरोध"
 
-#: emails.py:18
+#: emails.py:34
 msgid "Request for moderation deleted"
 msgstr "मॉडरेशन के लिए अनुरोध हटाया गया"
 
-#: emails.py:86
+#: emails.py:137
 msgid "Review requested"
 msgstr "समीक्षा का अनुरोध किया गया"
 
-#: filters.py:18 forms.py:74 models.py:241
+#: filters.py:18 forms.py:84 models.py:248
 msgid "moderator"
 msgstr "मॉडरेटर"
 
@@ -433,16 +437,20 @@ msgstr "समीक्षक"
 msgid "All"
 msgstr "सब"
 
-#: forms.py:77
+#: forms.py:45
+msgid "A workflow must contain at least one step."
+msgstr "वर्कफ़्लो में कम से कम एक चरण होना चाहिए।"
+
+#: forms.py:87
 msgid "comment"
 msgstr "टिप्पणी"
 
-#: forms.py:110 forms.py:244
+#: forms.py:120 forms.py:264
 #, python-brace-format
 msgid "Any {role}"
 msgstr "कोई भी {role}"
 
-#: forms.py:170
+#: forms.py:180
 #, python-format
 msgid ""
 "Select one of your own collections that is still collecting items and is set "
@@ -450,33 +458,41 @@ msgid ""
 msgstr ""
 "अपना कोई ऐसा संग्रह चुनें जो अभी भी आइटम एकत्र कर रहा हो और %(action)s पर सेट हो।"
 
-#: forms.py:218
+#: forms.py:232
 msgid ""
-"Your item is either locked, not enabled for moderation,or is part of another "
-"active moderation request"
+"Your item is either locked, not enabled for moderation, is part of another "
+"active moderation request, or you do not have permission to change it"
 msgid_plural ""
-"Your items are either locked, not enabled for moderation,or are part of "
-"another active moderation request"
+"Your items are either locked, not enabled for moderation, are part of "
+"another active moderation request, or you do not have permission to change "
+"them"
 msgstr[0] ""
-"आपका आइटम या तो लॉक है, मॉडरेशन के लिए सक्षम नहीं है, या किसी अन्य सक्रिय मॉडरेशन "
-"अनुरोध का हिस्सा है"
+"आपका आइटम या तो लॉक है, मॉडरेशन के लिए सक्षम नहीं है, किसी अन्य सक्रिय मॉडरेशन अनुरोध "
+"का हिस्सा है, या आपके पास इसे बदलने की अनुमति नहीं है"
 msgstr[1] ""
-"आपके आइटम या तो लॉक हैं, मॉडरेशन के लिए सक्षम नहीं हैं, या किसी अन्य सक्रिय मॉडरेशन "
-"अनुरोध का हिस्सा हैं"
+"आपके आइटम या तो लॉक हैं, मॉडरेशन के लिए सक्षम नहीं हैं, किसी अन्य सक्रिय मॉडरेशन अनुरोध "
+"का हिस्सा हैं, या आपके पास इन्हें बदलने की अनुमति नहीं है"
 
-#: forms.py:230
+#: forms.py:246
 msgid "Select review group"
 msgstr "समीक्षा समूह चुनें"
 
-#: forms.py:251
+#: forms.py:272 models.py:334
+msgid ""
+"The workflow must contain at least one step before this collection can be "
+"submitted for review."
+msgstr ""
+"इस संग्रह को समीक्षा के लिए सबमिट करने से पहले वर्कफ़्लो में कम से कम एक चरण होना चाहिए।"
+
+#: forms.py:275
 msgid "This collection can't be submitted for a review"
 msgstr "इस संग्रह को समीक्षा के लिए सबमिट नहीं किया जा सकता"
 
-#: forms.py:268
+#: forms.py:292
 msgid "This collection can't be cancelled"
 msgstr "इस संग्रह को रद्द नहीं किया जा सकता"
 
-#: forms.py:311
+#: forms.py:335
 msgid "You can only change your own comments"
 msgstr "आप केवल अपनी ही टिप्पणियाँ बदल सकते हैं"
 
@@ -532,7 +548,7 @@ msgstr "उपयोगकर्ता"
 msgid "group"
 msgstr "समूह"
 
-#: models.py:106 models.py:825
+#: models.py:106 models.py:943
 msgid "confirmation page"
 msgstr "पुष्टिकरण पृष्ठ"
 
@@ -590,39 +606,39 @@ msgstr "वर्कफ़्लो"
 msgid "Workflows"
 msgstr "वर्कफ़्लो"
 
-#: models.py:189
+#: models.py:196
 msgid "Can't have two default workflows, only one is allowed."
 msgstr "दो डिफ़ॉल्ट वर्कफ़्लो नहीं हो सकते, केवल एक की अनुमति है।"
 
-#: models.py:199
+#: models.py:206
 msgid "role"
 msgstr "भूमिका"
 
-#: models.py:201
+#: models.py:208
 msgid "is mandatory"
 msgstr "अनिवार्य है"
 
-#: models.py:204 models.py:245
+#: models.py:211 models.py:252
 msgid "workflow"
 msgstr "वर्कफ़्लो"
 
-#: models.py:213
+#: models.py:220
 msgid "Step"
 msgstr "चरण"
 
-#: models.py:214
+#: models.py:221
 msgid "Steps"
 msgstr "चरण"
 
-#: models.py:238
+#: models.py:245
 msgid "collection name"
 msgstr "संग्रह नाम"
 
-#: models.py:255
+#: models.py:262
 msgid "action"
 msgstr "कार्रवाई"
 
-#: models.py:261
+#: models.py:268
 msgid ""
 "Whether approving this collection publishes its content or unpublishes it. "
 "The review workflow is the same for both."
@@ -630,51 +646,64 @@ msgstr ""
 "क्या इस संग्रह को स्वीकृत करने पर इसकी सामग्री प्रकाशित होती है या अप्रकाशित। समीक्षा "
 "कार्यप्रवाह दोनों के लिए समान है।"
 
-#: models.py:271
+#: models.py:278
 msgid "collection"
 msgstr "संग्रह"
 
-#: models.py:273
+#: models.py:279
+#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
+#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
+#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
+#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
+msgid "Collections"
+msgstr "संग्रह"
+
+#: models.py:281
 msgid "Can change collection author"
 msgstr "संग्रह लेखक बदल सकते हैं"
 
-#: models.py:274
+#: models.py:282
 msgid "Can cancel collection"
 msgstr "संग्रह रद्द कर सकते हैं"
 
-#: models.py:375
+#: models.py:388
 msgid "Cancelled collection"
 msgstr "रद्द किया गया संग्रह"
 
-#: models.py:458 models.py:720
+#: models.py:475 models.py:838
 msgid "moderation_request"
 msgstr "moderation_request"
 
-#: models.py:476
+#: models.py:480
+msgid "parent"
+msgstr "पैरेंट"
+
+#: models.py:573
 msgid "version"
 msgstr "संस्करण"
 
-#: models.py:479
+#: models.py:576
 msgid "language"
 msgstr "भाषा"
 
-#: models.py:482
+#: models.py:579
 msgid "is active"
 msgstr "सक्रिय है"
 
-#: models.py:484
+#: models.py:581
 msgid "date sent"
 msgstr "भेजने की तिथि"
 
-#: models.py:486
+#: models.py:583
 msgid "compliance number"
 msgstr "अनुपालन संख्या"
 
-#: models.py:495 models.py:780
+#: models.py:592 models.py:898
 msgid "author"
 msgstr "लेखक"
 
-#: models.py:502
+#: models.py:599
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_form.html:10
 #: templates/admin/djangocms_moderation/requestcomment/change_list.html:10
@@ -682,47 +711,47 @@ msgstr "लेखक"
 msgid "Requests"
 msgstr "अनुरोध"
 
-#: models.py:683
+#: models.py:801
 msgid "status"
 msgstr "स्थिति"
 
-#: models.py:688 models.py:817
+#: models.py:806 models.py:935
 msgid "by user"
 msgstr "उपयोगकर्ता द्वारा"
 
-#: models.py:694
+#: models.py:812
 msgid "to user"
 msgstr "उपयोगकर्ता को"
 
-#: models.py:702
+#: models.py:820
 msgid "to role"
 msgstr "भूमिका को"
 
-#: models.py:712
+#: models.py:830
 msgid "step approved"
 msgstr "चरण स्वीकृत"
 
-#: models.py:717 models.py:778
+#: models.py:835 models.py:896
 msgid "message"
 msgstr "संदेश"
 
-#: models.py:725
+#: models.py:843
 msgid "date taken"
 msgstr "कार्रवाई की तिथि"
 
-#: models.py:805
+#: models.py:923
 msgid "moderation request"
 msgstr "मॉडरेशन अनुरोध"
 
-#: models.py:811
+#: models.py:929
 msgid "for step"
 msgstr "चरण के लिए"
 
-#: models.py:834
+#: models.py:952
 msgid "Confirmation Form Submission"
 msgstr "पुष्टिकरण फ़ॉर्म सबमिशन"
 
-#: models.py:835
+#: models.py:953
 msgid "Confirmation Form Submissions"
 msgstr "पुष्टिकरण फ़ॉर्म सबमिशन"
 
@@ -758,14 +787,6 @@ msgstr "सामग्री को सीधे अप्रकाशित �
 #: templates/djangocms_moderation/moderation_request_change_list.html:42
 msgid "Home"
 msgstr "होम"
-
-#: templates/admin/djangocms_moderation/collectioncomment/change_form.html:9
-#: templates/admin/djangocms_moderation/collectioncomment/change_list.html:18
-#: templates/admin/djangocms_moderation/moderationrequest/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_form.html:9
-#: templates/admin/djangocms_moderation/requestcomment/change_list.html:9
-msgid "Collections"
-msgstr "संग्रह"
 
 #: templates/admin/djangocms_moderation/collectioncomment/change_form.html:11
 #: templates/admin/djangocms_moderation/moderationrequest/change_form.html:11
@@ -907,10 +928,14 @@ msgid "View Comments"
 msgstr "टिप्पणियाँ देखें"
 
 #: templates/djangocms_moderation/comment_list.html:8
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:20
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:20
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:20
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:13
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:23
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:15
+#: templates/djangocms_moderation/emails/moderation-request/request.html:20
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:13
 msgid "Comment"
 msgstr "टिप्पणी"
 
@@ -931,6 +956,7 @@ msgstr "अगला"
 msgid "Edit Collection Settings"
 msgstr "संग्रह सेटिंग्स संपादित करें"
 
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:2
 #: templates/djangocms_moderation/emails/moderation-request/approved.txt:2
 #, python-format
 msgid ""
@@ -942,21 +968,30 @@ msgstr ""
 "नमस्ते %(collection_author)s, %(by_user)s ने संग्रह %(collection_name)s में कुछ "
 "मॉडरेशन अनुरोध स्वीकृत किए हैं।\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:25
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:28
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:25
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:25
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:17
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:28
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:19
+#: templates/djangocms_moderation/emails/moderation-request/request.html:25
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:17
 #: templates/djangocms_moderation/moderation_request_change_list.html:18
 msgid "Job ID"
 msgstr "जॉब ID"
 
-#: templates/djangocms_moderation/emails/moderation-request/approved.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:29
-#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:32
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.html:29
+#: templates/djangocms_moderation/emails/moderation-request/approved.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:29
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:21
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:32
+#: templates/djangocms_moderation/emails/moderation-request/rejected.txt:23
+#: templates/djangocms_moderation/emails/moderation-request/request.html:29
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:21
 msgid "Admin Url"
 msgstr "एडमिन URL"
 
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:2
 #: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:2
 #, python-format
 msgid ""
@@ -969,10 +1004,12 @@ msgstr ""
 "नमस्ते %(collection_author)s, संग्रह %(collection_name)s में निम्नलिखित मॉडरेशन "
 "अनुरोध रद्द कर दिए गए हैं।\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.html:8
+#: templates/djangocms_moderation/emails/moderation-request/cancelled.txt:7
 msgid "Cancelled moderation requests"
 msgstr "रद्द किए गए मॉडरेशन अनुरोध"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:2
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:2
 #, python-format
 msgid ""
@@ -984,6 +1021,7 @@ msgstr ""
 "नमस्ते %(collection_author)s, %(by_user)s ने संग्रह %(collection_name)s में कुछ "
 "मॉडरेशन अनुरोध अस्वीकृत किए हैं।\n"
 
+#: templates/djangocms_moderation/emails/moderation-request/rejected.html:7
 #: templates/djangocms_moderation/emails/moderation-request/rejected.txt:7
 msgid ""
 "You can resubmit the necessary changes for another review, or remove the "
@@ -992,6 +1030,7 @@ msgstr ""
 "आप आवश्यक परिवर्तनों को किसी अन्य समीक्षा के लिए पुनः सबमिट कर सकते हैं, या मॉडरेशन "
 "अनुरोधों को संग्रह से हटा सकते हैं।"
 
+#: templates/djangocms_moderation/emails/moderation-request/request.html:2
 #: templates/djangocms_moderation/emails/moderation-request/request.txt:2
 #, python-format
 msgid ""
@@ -1003,7 +1042,8 @@ msgstr ""
 "नमस्ते, %(by_user)s ने संग्रह %(collection_name)s में परिवर्तनों के लिए आपकी स्वीकृति का "
 "अनुरोध किया है।\n"
 
-#: templates/djangocms_moderation/emails/moderation-request/request.txt:8
+#: templates/djangocms_moderation/emails/moderation-request/request.html:8
+#: templates/djangocms_moderation/emails/moderation-request/request.txt:7
 msgid "Items included in this request"
 msgstr "इस अनुरोध में शामिल आइटम"
 
@@ -1048,7 +1088,7 @@ msgid "Cancel this collection"
 msgstr "इस संग्रह को रद्द करें"
 
 #: templates/djangocms_moderation/moderation_request_change_list.html:35
-#: views.py:226
+#: views.py:244
 msgid "Submit collection for review"
 msgstr "संग्रह को समीक्षा के लिए सबमिट करें"
 
@@ -1067,21 +1107,21 @@ msgstr "पूर्ण किए गए फ़ॉर्म"
 msgid "View Requests"
 msgstr "अनुरोध देखें"
 
-#: views.py:82
+#: views.py:99
 #, python-format
 msgid "%(count)d item successfully added to moderation collection"
 msgid_plural "%(count)d items successfully added to moderation collection"
 msgstr[0] "%(count)d आइटम सफलतापूर्वक मॉडरेशन संग्रह में जोड़ा गया"
 msgstr[1] "%(count)d आइटम सफलतापूर्वक मॉडरेशन संग्रह में जोड़े गए"
 
-#: views.py:214
+#: views.py:232
 msgid "Your collection has been submitted for review"
 msgstr "आपका संग्रह समीक्षा के लिए सबमिट कर दिया गया है"
 
-#: views.py:255
+#: views.py:273
 msgid "Your collection has been cancelled"
 msgstr "आपका संग्रह रद्द कर दिया गया है"
 
-#: views.py:264
+#: views.py:282
 msgid "Cancel collection"
 msgstr "संग्रह रद्द करें"
