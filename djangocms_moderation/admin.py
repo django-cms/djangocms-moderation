@@ -110,6 +110,20 @@ class ModerationRequestActionInline(admin.TabularInline):
         return self.fields
 
 
+def _get_single_filter_value(request, key):
+    """
+    The value of a changelist filter the permission checks rely on.
+
+    Django's admin filters on *all* values of a repeated query parameter,
+    whereas ``request.GET.get`` only returns the last one. A filter that a
+    permission check is based on must hence not be given more than once.
+    """
+    values = request.GET.getlist(key)
+    if len(values) > 1:
+        raise PermissionDenied
+    return values[0] if values else None
+
+
 def _parse_ids(value):
     """
     The ids of a comma separated list as integers. Anything that is not an
@@ -442,10 +456,19 @@ class ModerationRequestTreeAdmin(admin.ModelAdmin):
 
         return {key: value for key, value in actions.items() if key in actions_to_keep}
 
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        # The changelist only ever lists the requests of the collection its
+        # permission check was made for, whatever else the filters ask for
+        collection = getattr(request, "_collection", None)
+        if collection is not None:
+            queryset = queryset.filter(moderation_request__collection=collection)
+        return queryset
+
     def changelist_view(self, request, extra_context=None):
         # If we filter by a specific collection, we want to add this collection
         # to the context
-        collection_id = request.GET.get('moderation_request__collection__id')
+        collection_id = _get_single_filter_value(request, 'moderation_request__collection__id')
         if not collection_id:
             # If no collection id, then don't show all requests
             # as each collection's actions, buttons and privileges may differ
@@ -1066,6 +1089,15 @@ class CollectionCommentAdmin(admin.ModelAdmin):
     def get_form(self, request, obj=None, **kwargs):
         return CollectionCommentForm
 
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        # The changelist only ever lists the comments of the collection its
+        # permission check was made for, whatever else the filters ask for
+        collection = getattr(request, "_collection", None)
+        if collection is not None:
+            queryset = queryset.filter(collection=collection)
+        return queryset
+
     @staticmethod
     def _get_filtered_collection(request):
         """
@@ -1101,7 +1133,7 @@ class CollectionCommentAdmin(admin.ModelAdmin):
     def changelist_view(self, request, extra_context=None):
         # If we filter by a specific collection, we want to add this collection
         # to the context
-        collection_id = request.GET.get("collection__id__exact")
+        collection_id = _get_single_filter_value(request, "collection__id__exact")
         if collection_id:
             try:
                 collection = ModerationCollection.objects.get(pk=int(collection_id))
@@ -1185,6 +1217,15 @@ class RequestCommentAdmin(admin.ModelAdmin):
     def get_form(self, request, obj=None, **kwargs):
         return RequestCommentForm
 
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        # The changelist only ever lists the comments of the moderation request
+        # its permission check was made for, whatever else the filters ask for
+        moderation_request = getattr(request, "_moderation_request", None)
+        if moderation_request is not None:
+            queryset = queryset.filter(moderation_request=moderation_request)
+        return queryset
+
     @staticmethod
     def _get_filtered_moderation_request(request):
         """
@@ -1220,7 +1261,7 @@ class RequestCommentAdmin(admin.ModelAdmin):
     def changelist_view(self, request, extra_context=None):
         # If we filter by a specific collection, we want to add this collection
         # to the context
-        moderation_request_id = request.GET.get("moderation_request__id__exact")
+        moderation_request_id = _get_single_filter_value(request, "moderation_request__id__exact")
         if moderation_request_id:
             try:
                 moderation_request = ModerationRequest.objects.get(
@@ -1228,6 +1269,7 @@ class RequestCommentAdmin(admin.ModelAdmin):
                 )
                 collection = moderation_request.collection
                 request._collection = collection
+                request._moderation_request = moderation_request
             except (ValueError, ModerationRequest.DoesNotExist):
                 raise Http404
             else:
