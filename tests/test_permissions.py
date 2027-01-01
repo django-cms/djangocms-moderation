@@ -702,3 +702,120 @@ class NestedContentPermissionTestCase(BasePermissionTestCase):
             self._versions_in_collection(),
             {self.page_version.pk, self.poll_version.pk},
         )
+
+
+class RepeatedFilterParameterTestCase(BasePermissionTestCase):
+    """
+    Django's admin filters on all values of a repeated query parameter. Adding
+    the id of a collection of one's own must not open up somebody else's.
+    """
+
+    outsider_permissions = (
+        "view_collectioncomment",
+        "view_requestcomment",
+        "view_moderationrequest",
+        "change_moderationrequest",
+        "view_moderationrequesttreenode",
+        "change_moderationrequesttreenode",
+    )
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        # The outsider takes part in a moderation of their own
+        cls.own_collection = ModerationCollection.objects.create(
+            author=cls.outsider,
+            name="Own collection",
+            workflow=cls.workflow,
+            status=constants.IN_REVIEW,
+        )
+        cls.own_moderation_request = ModerationRequest.objects.create(
+            version=PageVersionFactory(created_by=cls.outsider),
+            collection=cls.own_collection,
+            author=cls.outsider,
+            language="en",
+        )
+        cls.own_node = ModerationRequestTreeNode.add_root(
+            moderation_request=cls.own_moderation_request
+        )
+        cls.collection_comment = CollectionComment.objects.create(
+            collection=cls.collection, author=cls.author, message="Private collection comment"
+        )
+        cls.own_collection_comment = CollectionComment.objects.create(
+            collection=cls.own_collection, author=cls.outsider, message="Own collection comment"
+        )
+        cls.request_comment = RequestComment.objects.create(
+            moderation_request=cls.moderation_request, author=cls.author, message="Private request comment"
+        )
+        cls.own_request_comment = RequestComment.objects.create(
+            moderation_request=cls.own_moderation_request, author=cls.outsider, message="Own request comment"
+        )
+        # (url name, filter, somebody else's id, own id, own object listed)
+        cls.changelists = (
+            (
+                "admin:djangocms_moderation_collectioncomment_changelist",
+                "collection__id__exact",
+                cls.collection.pk,
+                cls.own_collection.pk,
+                cls.own_collection_comment,
+            ),
+            (
+                "admin:djangocms_moderation_requestcomment_changelist",
+                "moderation_request__id__exact",
+                cls.moderation_request.pk,
+                cls.own_moderation_request.pk,
+                cls.own_request_comment,
+            ),
+            (
+                "admin:djangocms_moderation_moderationrequesttreenode_changelist",
+                "moderation_request__collection__id",
+                cls.collection.pk,
+                cls.own_collection.pk,
+                cls.own_node,
+            ),
+            (
+                "admin:djangocms_moderation_moderationrequest_changelist",
+                "moderation_request__collection__id",
+                cls.collection.pk,
+                cls.own_collection.pk,
+                cls.own_node,
+            ),
+        )
+
+    def setUp(self):
+        self.client.force_login(self.outsider)
+
+    def test_single_filter_value_still_works(self):
+        for url_name, key, other_pk, own_pk, own_object in self.changelists:
+            with self.subTest(url_name=url_name):
+                url = reverse(url_name)
+
+                self.assertEqual(self.client.get(f"{url}?{key}={other_pk}").status_code, 403)
+                response = self.client.get(f"{url}?{key}={own_pk}")
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(list(response.context["cl"].result_list), [own_object])
+
+    def test_repeated_filter_is_refused(self):
+        for url_name, key, other_pk, own_pk, _ in self.changelists:
+            url = reverse(url_name)
+            for first, last in ((other_pk, own_pk), (own_pk, other_pk), (own_pk, own_pk)):
+                with self.subTest(url_name=url_name, first=first, last=last):
+                    response = self.client.get(f"{url}?{key}={first}&{key}={last}")
+
+                    self.assertEqual(response.status_code, 403)
+
+    def test_changelist_is_limited_to_the_checked_object(self):
+        """Whatever Django makes of the filters: only the checked object's rows are listed."""
+        for url_name, key, other_pk, own_pk, own_object in self.changelists:
+            with self.subTest(url_name=url_name):
+                url = reverse(url_name)
+                # Simulates a filter value getting past the permission check
+                with patch(
+                    "djangocms_moderation.admin._get_single_filter_value",
+                    return_value=str(own_pk),
+                ):
+                    response = self.client.get(f"{url}?{key}={other_pk}&{key}={own_pk}")
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(list(response.context["cl"].result_list), [own_object])

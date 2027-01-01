@@ -2,6 +2,18 @@
 Changelog
 =========
 
+2.5.3 (2027-01-01)
+==================
+
+* fix: The lists of collection comments, request comments and a collection's
+  moderation requests could be made to include those of other users'
+  collections by repeating the filter parameter in the URL: the permission
+  check only looked at the last value, while the list showed the entries for
+  all of them. A repeated filter parameter is now refused, and the lists are
+  limited to the collection or moderation request the permission check was
+  made for (reported by RXCommit).
+
+
 2.5.2 (2026-12-30)
 ==================
 
